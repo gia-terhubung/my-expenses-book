@@ -54,8 +54,12 @@ function JsTabs() {
       tabBar={(props) => {
         if (!bar) return <SideRail {...props} variant={nav === "iconRail" ? "icons" : "labels"} />;
         // Phone width hides the bar on pages pushed inside a tab (Google's phone pattern); the rail stays.
-        const nested = (props.state.routes[props.state.index] as { state?: { index?: number } } | undefined)?.state;
-        return nested && (nested.index ?? 0) > 0 ? null : <BottomTabs {...props} />;
+        // A receipt kept open in place after a fold (the `selected` param on the tab's first page, with
+        // a back control) is such a page too (Galaxy Z Fold, RTL 2026-12-01).
+        type Nested = { index?: number; routes?: { params?: { selected?: string } }[] };
+        const nested = (props.state.routes[props.state.index] as { state?: Nested } | undefined)?.state;
+        const page = nested?.routes?.[nested.index ?? 0];
+        return (nested?.index ?? 0) > 0 || page?.params?.selected ? null : <BottomTabs {...props} />;
       }}
       screenOptions={{ headerShown: false, tabBarPosition: bar ? "bottom" : "left" }}
     >

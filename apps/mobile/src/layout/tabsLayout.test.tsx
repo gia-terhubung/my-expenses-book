@@ -4,6 +4,7 @@ import { renderRouter } from "expo-router/testing-library";
 import { setStatusBarStyle } from "expo-status-bar";
 import { useSyncExternalStore } from "react";
 
+import { createReceipt } from "@/db/repositories/receipts";
 import { testDb } from "@/db/testing/testDb";
 import { initI18n } from "@/i18n";
 import { tokens } from "@/theme/tokens";
@@ -75,6 +76,24 @@ jest.mock("@/layout/useLayout");
 const LABELS = ["Receipts", "Search", "Folders", "Settings"];
 
 const ReviewStub = () => null;
+
+function seedReceipt() {
+  return createReceipt(mockDb as never, {
+    status: "confirmed",
+    merchant: "Alpha",
+    purchasedAtLocal: "2026-11-03T10:00:00",
+    purchasedTz: "Asia/Jakarta",
+    purchasedAtUtc: Date.UTC(2026, 10, 3),
+    scannedAtUtc: Date.UTC(2026, 10, 3),
+    scannedTz: "Asia/Jakarta",
+    currency: "IDR",
+    totalMinor: 50000,
+    taxMinor: null,
+    homeCurrencyAtSave: "IDR",
+    amountHomeMinor: 50000,
+    parseSource: "manual",
+  });
+}
 
 function renderApp(initialUrl = "/") {
   return renderRouter(
@@ -229,9 +248,21 @@ describe("tabs layout (Android)", () => {
 
   it("Receipts on compact with a receipt open keeps the themed icons (the detail pane is not green)", async () => {
     setLayout(LAYOUTS.phone);
-    await renderApp("/?selected=r1");
-    await screen.findByTestId("tab-bar");
+    await renderApp(`/?selected=${seedReceipt().id}`);
+    await screen.findByRole("button", { name: "Back" });
     expect(setStatusBarStyle).not.toHaveBeenCalledWith("light");
+    expect(screen.queryByTestId("tab-bar")).toBeNull();
+  });
+
+  it("fold with a receipt selected: the detail shown in place hides the bar like a pushed page; back brings it back", async () => {
+    setLayout(LAYOUTS.duoLandscape);
+    await renderApp(`/?selected=${seedReceipt().id}`);
+    expect(await screen.findByTestId("side-rail")).toBeTruthy();
+    await act(async () => setLayout(LAYOUTS.phone));
+    await screen.findByRole("button", { name: "Back" });
+    expect(screen.queryByTestId("tab-bar")).toBeNull();
+    await act(async () => fireEvent.press(screen.getByRole("button", { name: "Back" })));
+    expect(await screen.findByTestId("tab-bar")).toBeTruthy();
   });
 
   it("Receipts on wide layouts keeps the themed icons (the rail and detail pane are not green)", async () => {
