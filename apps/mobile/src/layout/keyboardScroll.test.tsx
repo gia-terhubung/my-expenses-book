@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { Keyboard, ScrollView, TextInput } from "react-native";
+import { Keyboard, Platform, ScrollView, StyleSheet, TextInput } from "react-native";
 
 import { useKeyboardForm } from "./keyboardScroll";
 
@@ -19,6 +19,7 @@ function Form() {
   const { scrollProps, bottomRoom } = useKeyboardForm();
   return (
     <ScrollView
+      testID="form"
       {...scrollProps}
       ref={(node) => attach(scrollProps.ref as { current: unknown }, node)}
       contentContainerStyle={{ paddingBottom: bottomRoom }}
@@ -75,6 +76,37 @@ describe("useKeyboardForm", () => {
       jest.advanceTimersByTime(60);
     });
     expect(scrollTo).toHaveBeenLastCalledWith({ y: 700 + 44 + 24 - 538, animated: true });
+  });
+
+  describe("Android (edge-to-edge: the window does not resize for the keyboard)", () => {
+    const original = Platform.OS;
+    beforeEach(() => {
+      Platform.OS = "android";
+    });
+    afterEach(() => {
+      Platform.OS = original;
+    });
+
+    it("scrolls the focused field above the keyboard when it opens", async () => {
+      await render(<Form />);
+      fieldY = 600;
+      await act(async () => {
+        listeners.keyboardDidShow(KEYBOARD);
+        jest.advanceTimersByTime(60);
+      });
+      expect(scrollTo).toHaveBeenLastCalledWith({ y: 600 + 44 + 24 - 538, animated: true });
+    });
+
+    it("gives the form the keyboard's height as bottom room, and takes it back on keyboardDidHide", async () => {
+      await render(<Form />);
+      const room = () =>
+        StyleSheet.flatten(screen.getByTestId("form").props.contentContainerStyle).paddingBottom;
+      const base = room(); // FORM_BOTTOM_ROOM, fixed when the module loads
+      await act(async () => listeners.keyboardDidShow(KEYBOARD));
+      expect(room()).toBe(base + 336);
+      await act(async () => listeners.keyboardDidHide(KEYBOARD));
+      expect(room()).toBe(base);
+    });
   });
 
   it("does not scroll on focus while the keyboard is down", async () => {

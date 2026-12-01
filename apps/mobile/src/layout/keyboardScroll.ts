@@ -22,8 +22,10 @@ export const FORM_BOTTOM_ROOM = Platform.OS === "ios" ? 96 : 0;
 const KEYBOARD_GAP = 24;
 
 /**
- * Keeps the field being typed in above the keyboard on iOS (owner, 2026-11-26: the keyboard
- * covered Notes and the form could not scroll far enough). While the keyboard is up the form gets
+ * Keeps the field being typed in above the keyboard (owner, 2026-11-26: the keyboard
+ * covered Notes and the form could not scroll far enough). Android too: edge-to-edge (enforced on
+ * Android 16+) means adjustResize no longer shrinks the window, so the keyboard covered the review
+ * form's Merchant field on a Galaxy Z Fold8 Ultra (Samsung Remote Test Lab, 2026-12-01). While the keyboard is up the form gets
  * extra bottom room of the keyboard's height, and when it opens, or another field is focused while it is up,
  * the focused field is scrolled to sit just above it. Spread `scrollProps` on the form's ScrollView and add `bottomRoom` to its bottom
  * padding. Works in page sheets and under native headers, where KeyboardAvoidingView's offset was off.
@@ -47,14 +49,14 @@ export function useKeyboardForm() {
   const revealSoon = () => setTimeout(reveal, 50);
 
   useEffect(() => {
-    if (Platform.OS !== "ios") return;
     const shown = Keyboard.addListener("keyboardDidShow", (e) => {
       keyboardTop.current = e.endCoordinates.screenY;
       setKb(e.endCoordinates.height);
       // After the extra room has laid out.
       revealSoon();
     });
-    const hidden = Keyboard.addListener("keyboardWillHide", () => {
+    // Android has no will-events.
+    const hidden = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => {
       keyboardTop.current = null;
       setKb(0);
     });
