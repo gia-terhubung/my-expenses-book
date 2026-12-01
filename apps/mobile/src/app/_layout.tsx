@@ -20,6 +20,7 @@ import { PrefsProvider, usePref } from "@/prefs/PrefsProvider";
 import { useNotificationTap } from "@/recurring/useNotificationTap";
 import { useRecurringCatchUp } from "@/recurring/useRecurringCatchUp";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
+import { ThemedNavigationBar } from "@/theme/ThemedNavigationBar";
 import { ThemedStatusBar } from "@/theme/ThemedStatusBar";
 import { useAppFonts } from "@/theme/useAppFonts";
 
@@ -111,6 +112,7 @@ export default function RootLayout() {
         <ImageStoreProvider>
           <PrefsProvider>
             <ThemedStatusBar />
+            <ThemedNavigationBar />
             <FxSync />
             <LockGate>
               <SideSafeArea>
