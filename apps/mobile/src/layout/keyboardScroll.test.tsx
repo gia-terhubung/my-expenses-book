@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { Keyboard, Platform, ScrollView, StyleSheet, TextInput } from "react-native";
+import { Dimensions, Keyboard, Platform, ScrollView, StyleSheet, TextInput } from "react-native";
 
 import { useKeyboardForm } from "./keyboardScroll";
 
@@ -98,6 +98,8 @@ describe("useKeyboardForm", () => {
     });
 
     it("gives the form the keyboard's height as bottom room, and takes it back on keyboardDidHide", async () => {
+      // Window ends at the keyboard's bottom: 538 + 336, no navigation bar.
+      jest.spyOn(Dimensions, "get").mockReturnValue({ width: 360, height: 874, scale: 2, fontScale: 1 });
       await render(<Form />);
       const room = () =>
         StyleSheet.flatten(screen.getByTestId("form").props.contentContainerStyle).paddingBottom;
@@ -106,6 +108,27 @@ describe("useKeyboardForm", () => {
       expect(room()).toBe(base + 336);
       await act(async () => listeners.keyboardDidHide(KEYBOARD));
       expect(room()).toBe(base);
+    });
+
+    it("counts the navigation bar under the keyboard: the form runs under it, the reported height leaves it out", async () => {
+      // Edge-to-edge window 898 tall: keyboard top 538, keyboard 336 above a 24 navigation bar.
+      jest.spyOn(Dimensions, "get").mockReturnValue({ width: 360, height: 898, scale: 2, fontScale: 1 });
+      await render(<Form />);
+      const room = () =>
+        StyleSheet.flatten(screen.getByTestId("form").props.contentContainerStyle).paddingBottom;
+      const base = room();
+      await act(async () => listeners.keyboardDidShow(KEYBOARD));
+      expect(room()).toBe(base + 360);
+    });
+
+    it("never gives less room than the keyboard's height (window metrics off, e.g. a pop-up window)", async () => {
+      jest.spyOn(Dimensions, "get").mockReturnValue({ width: 360, height: 700, scale: 2, fontScale: 1 });
+      await render(<Form />);
+      const room = () =>
+        StyleSheet.flatten(screen.getByTestId("form").props.contentContainerStyle).paddingBottom;
+      const base = room();
+      await act(async () => listeners.keyboardDidShow(KEYBOARD));
+      expect(room()).toBe(base + 336);
     });
   });
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Dimensions,
   Keyboard,
   Platform,
   TextInput,
@@ -50,8 +51,12 @@ export function useKeyboardForm() {
 
   useEffect(() => {
     const shown = Keyboard.addListener("keyboardDidShow", (e) => {
-      keyboardTop.current = e.endCoordinates.screenY;
-      setKb(e.endCoordinates.height);
+      const { screenY, height } = e.endCoordinates;
+      keyboardTop.current = screenY;
+      // Android edge-to-edge: the form runs under the navigation bar, but the reported height leaves
+      // the bar out, so the last field stopped flush on the keyboard. Room = all the window under
+      // the keyboard's top, never less than its height (the window metrics can be off in a pop-up).
+      setKb(Platform.OS === "android" ? Math.max(height, Dimensions.get("window").height - screenY) : height);
       // After the extra room has laid out.
       revealSoon();
     });
