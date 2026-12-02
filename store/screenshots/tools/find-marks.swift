@@ -34,8 +34,8 @@ for path in CommandLine.arguments.dropFirst() {
   let parts = path.split(separator: "/")
   let key = "\(parts[parts.count - 3])/\(parts[parts.count - 2])"
   let (all, _) = lines(in: path)
-  // "TOTAL" or "VALOR TOTAL" at the start, as a whole word: never SUBTOTAL.
-  let label = all.first { $0.text.range(of: #"^(VALOR )?TOTAL\b"#, options: .regularExpression) != nil }
+  // "TOTAL", "VALOR TOTAL" or German "SUMME" at the start, as a whole word: never SUBTOTAL.
+  let label = all.first { $0.text.range(of: #"^((VALOR )?TOTAL|SUMME)\b"#, options: .regularExpression) != nil }
   guard let label else {
     FileHandle.standardError.write("\(path): receipt TOTAL not found\n".data(using: .utf8)!)
     failed = true; continue
