@@ -11,7 +11,7 @@
 # Usage: tools/render-html.sh [lang ...]. Exits 1 if any slide was skipped or failed.
 set -u
 cd "$(dirname "$0")/.."
-LANGS=${*:-"en id es pt-BR"}
+LANGS=${*:-"en id es pt-BR de fr"}
 problems=0
 
 # Raw capture name -> store slide name (as in render.sh).

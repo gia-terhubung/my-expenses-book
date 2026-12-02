@@ -1,4 +1,4 @@
-// Dev-only: myexpensesbook://dev/store-shots?lang=<en|id|es|pt-BR>&photo=<url>&w=<px>&h=<px>&then=<home|review|stats|trip>
+// Dev-only: myexpensesbook://dev/store-shots?lang=<en|id|es|pt-BR|de|fr>&photo=<url>&w=<px>&h=<px>&then=<home|review|stats|trip>
 // Seeds the store-screenshot data for one language (refuses on a database with real receipts),
 // sets language, home currency and a finished onboarding, attaches the review draft's photo
 // (fetched from `photo`, e.g. a local http server), then opens Home.

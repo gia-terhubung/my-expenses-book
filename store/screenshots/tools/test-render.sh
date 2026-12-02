@@ -107,10 +107,12 @@ done <<LIST
 00-free zero-receipt.json pt-BR 2007 2853
 01-private private-receipt.json en 2007 2853
 01-private private-receipt.json pt-BR 1320 2868
+00-free zero-receipt.json de 1320 2868
+01-private private-receipt.json fr 2007 2853
 LIST
 
 # Play feature graphic: 1024 x 500, yellow, new copy that says what the app is
-for lang in en id es pt-BR; do
+for lang in en id es pt-BR de fr; do
   out="$T/feature-$lang.png"
   if PAGE=tools/slide/feature.html tools/render-one.sh play/feature "$lang" feature receipt zero-receipt.json 1024 500 "$out" >"$T/log" 2>&1; then
     got=$(probe "$out" 12 12 | tr '\n' ' ')

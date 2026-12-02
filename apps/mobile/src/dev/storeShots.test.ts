@@ -3,6 +3,9 @@ import { listFolders } from "@/db/repositories/folders";
 import { receipts } from "@/db/schema";
 import { testDb } from "@/db/testing/testDb";
 import { currencyExponent } from "@/money/currencies";
+import { parseHeuristic } from "@/parsing/heuristics";
+
+import slips from "./storeShotSlips.json";
 
 import { SHOT_LANGS, STORE_SHOTS, seedStoreShots } from "./storeShots";
 
@@ -23,6 +26,16 @@ describe("store-shot datasets", () => {
       "BRL",
     ]);
     expect(STORE_SHOTS["pt-BR"].language).toBe("pt-BR");
+    expect([STORE_SHOTS.de.home, STORE_SHOTS.fr.home]).toEqual(["EUR", "EUR"]);
+    expect([STORE_SHOTS.de.language, STORE_SHOTS.fr.language]).toEqual(["de", "fr"]);
+  });
+
+  it.each(["de", "fr"] as const)("%s review slip reads back as its draft: total, tax and currency", (lang) => {
+    const d = STORE_SHOTS[lang];
+    const r = parseHeuristic((slips as Record<string, string[]>)[lang]!, { homeCurrency: d.home, today: new Date(`${TODAY}T12:00:00Z`) });
+    expect(r.currency).toBe(d.home);
+    expect(r.totalMinor).toBe(Math.round(d.draft.total * 100));
+    expect(r.taxMinor).toBe(Math.round(d.draft.tax! * 100));
   });
 
   it.each(SHOT_LANGS)("%s has a trip folder in a foreign currency and a project folder", (lang) => {

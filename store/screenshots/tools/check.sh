@@ -8,7 +8,7 @@ SECTIONS=${*:-"slips files marks png"}
 exec python3 - $SECTIONS <<'PY'
 import json, os, subprocess, sys
 
-LANGS = ["en", "id", "es", "pt-BR"]
+LANGS = ["en", "id", "es", "pt-BR", "de", "fr"]
 DEVICES = ["iphone", "redmi", "ipad", "duo-outer", "duo-inner"]
 SLIDES = ["00-free", "01-private", "02-scan", "03-month", "04-readable", "05-stats", "06-search", "07-trips"]
 # Folder under out/ and its size, as in render.sh TARGETS.

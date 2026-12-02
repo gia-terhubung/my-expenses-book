@@ -13,7 +13,7 @@ import { currencyExponent } from "@/money/currencies";
 
 import slips from "./storeShotSlips.json";
 
-export const SHOT_LANGS = ["en", "id", "es", "pt-BR"] as const;
+export const SHOT_LANGS = ["en", "id", "es", "pt-BR", "de", "fr"] as const;
 export type ShotLang = (typeof SHOT_LANGS)[number];
 
 type Line = { merchant: string; total: number; category: string; tax?: number };
@@ -217,6 +217,94 @@ export const STORE_SHOTS: Record<ShotLang, ShotSet> = {
     ],
     draft: { merchant: "Hortifruti Verde", total: 41.25, category: C("groceries"), time: "18:55" },
   },
+  de: {
+    language: "de",
+    home: "EUR",
+    tz: "Europe/Berlin",
+    receipts: [
+      { merchant: "Café Kranich", total: 4.8, category: C("food_drink") },
+      { merchant: "Frischemarkt Weber", total: 67.43, category: C("groceries"), tax: 4.41 },
+      { merchant: "Nahverkehr Nordstadt", total: 3.5, category: C("transport") },
+      { merchant: "Linden-Apotheke", total: 12.95, category: C("health") },
+      { merchant: "Gasthaus Zum Anker", total: 38.6, category: C("food_drink"), tax: 6.16 },
+      { merchant: "Papeterie Feder", total: 19.9, category: C("office"), tax: 3.18 },
+      { merchant: "Kino am Ufer", total: 24, category: C("entertainment") },
+      { merchant: "Stadtwerke Elbtal", total: 89, category: C("utilities") },
+      { merchant: "Bäckerei Sonnenkorn", total: 7.4, category: C("food_drink") },
+      { merchant: "Tankstelle Am Ring", total: 71.2, category: C("transport"), tax: 11.37 },
+    ],
+    folders: [
+      {
+        name: "Städtereise Prag",
+        kind: "trip",
+        currency: "CZK",
+        rate: 0.04,
+        tz: "Europe/Prague",
+        receipts: [
+          { merchant: "Hospoda U Lva", total: 685, category: C("food_drink") },
+          { merchant: "Kavárna Vltava", total: 210, category: C("food_drink") },
+          { merchant: "Pekárna Malá Strana", total: 145, category: C("food_drink") },
+          { merchant: "Hotel Modrá Brána", total: 4200, category: C("lodging") },
+          { merchant: "Bistro Na Rohu", total: 390, category: C("food_drink") },
+          { merchant: "Suvenýry Staré Město", total: 520, category: C("shopping") },
+          { merchant: "Taxi Praha Centrum", total: 480, category: C("transport") },
+        ],
+      },
+      {
+        name: "Küchenrenovierung",
+        kind: "project",
+        currency: "EUR",
+        rate: 1,
+        tz: "Europe/Berlin",
+        receipts: [{ merchant: "Baumarkt Hammer & Co", total: 214.9, category: C("shopping"), tax: 34.31 }],
+      },
+    ],
+    draft: { merchant: "Obsthof Lindner", total: 18.64, tax: 1.22, category: C("groceries"), time: "18:40" },
+  },
+  fr: {
+    language: "fr",
+    home: "EUR",
+    tz: "Europe/Paris",
+    receipts: [
+      { merchant: "Café des Arts", total: 3.8, category: C("food_drink") },
+      { merchant: "Marché Fraîcheur", total: 58.72, category: C("groceries"), tax: 3.06 },
+      { merchant: "Transports Rive Gauche", total: 2.15, category: C("transport") },
+      { merchant: "Pharmacie du Marché", total: 14.6, category: C("health") },
+      { merchant: "Brasserie Le Comptoir", total: 36.5, category: C("food_drink"), tax: 3.32 },
+      { merchant: "Papeterie Lumière", total: 16.9, category: C("office"), tax: 2.82 },
+      { merchant: "Cinéma Le Palace", total: 11.5, category: C("entertainment") },
+      { merchant: "Énergie Seine", total: 78.4, category: C("utilities") },
+      { merchant: "Boulangerie Belle Mie", total: 6.2, category: C("food_drink") },
+      { merchant: "Station Avenue", total: 64, category: C("transport"), tax: 10.67 },
+    ],
+    folders: [
+      {
+        name: "Voyage à Montréal",
+        kind: "trip",
+        currency: "CAD",
+        rate: 0.66,
+        tz: "America/Toronto",
+        receipts: [
+          { merchant: "Casse-croûte Chez Lulu", total: 18.5, category: C("food_drink") },
+          { merchant: "Café Mont-Royal", total: 7.25, category: C("food_drink") },
+          { merchant: "Bagels du Plateau", total: 9.6, category: C("food_drink") },
+          { merchant: "Hôtel des Érables", total: 189, category: C("lodging") },
+          { merchant: "Poutinerie La Fourchette", total: 14.75, category: C("food_drink") },
+          { merchant: "Souvenirs du Vieux-Port", total: 32, category: C("shopping") },
+          { merchant: "Taxi Plateau", total: 21.4, category: C("transport") },
+        ],
+      },
+      {
+        name: "Rénovation de la cuisine",
+        kind: "project",
+        currency: "EUR",
+        rate: 1,
+        tz: "Europe/Paris",
+        receipts: [{ merchant: "Quincaillerie Martin", total: 176.4, category: C("shopping"), tax: 29.4 }],
+      },
+    ],
+    draft: { merchant: "Primeur des Halles", total: 21.37, tax: 1.11, category: C("groceries"), time: "19:10" },
+  },
 };
 
 /** Standard-time UTC offsets in hours, enough for believable timestamps in dev data. */
@@ -229,6 +317,10 @@ const OFFSET: Record<string, number> = {
   "Asia/Singapore": 8,
   "Europe/London": 0,
   "America/Argentina/Buenos_Aires": -3,
+  "Europe/Berlin": 1,
+  "Europe/Prague": 1,
+  "Europe/Paris": 1,
+  "America/Toronto": -5,
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");

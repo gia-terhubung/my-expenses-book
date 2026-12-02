@@ -53,9 +53,10 @@ for k in EXDevMenuShowsAtLaunch EXDevMenuShowFloatingActionButton; do
   timeout 20 xcrun simctl spawn "$UDID" defaults write "$BUNDLE" "$k" -bool NO
 done
 read -r PW PH < <(sips -g pixelWidth -g pixelHeight "$(dirname "$0")/../out/photos/$LANG_.jpg" | awk '/pixel/{print $2}' | xargs)
-case "$LANG_" in en) QUERY=coffee ;; id) QUERY=kopi ;; es) QUERY=farmacia ;; pt-BR) QUERY=padaria ;; esac
+case "$LANG_" in en) QUERY=coffee ;; id) QUERY=kopi ;; es) QUERY=farmacia ;; pt-BR) QUERY=padaria ;; de) QUERY=apotheke ;; fr) QUERY=pharmacie ;;
+  *) echo "FAIL: no search query for language $LANG_" >&2; exit 2 ;; esac
 # The simulator's region per store, so native controls (the date chip) use that country's order.
-case "$LANG_" in en) LOC=en_US; L1=en-US ;; id) LOC=id_ID; L1=id ;; es) LOC=es_ES; L1=es-ES ;; pt-BR) LOC=pt_BR; L1=pt-BR ;; esac
+case "$LANG_" in en) LOC=en_US; L1=en-US ;; id) LOC=id_ID; L1=id ;; es) LOC=es_ES; L1=es-ES ;; pt-BR) LOC=pt_BR; L1=pt-BR ;; de) LOC=de_DE; L1=de-DE ;; fr) LOC=fr_FR; L1=fr-FR ;; esac
 timeout 20 xcrun simctl spawn "$UDID" defaults write -g AppleLocale "$LOC"
 timeout 20 xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array "$L1" en
 # REBOOT=springboard: restart only the home-screen process so the status bar takes the language (the

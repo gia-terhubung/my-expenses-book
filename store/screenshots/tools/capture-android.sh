@@ -39,7 +39,8 @@ TODAY=${TODAY:-2026-11-24}
 adb_() { adb -s "$SERIAL" "$@"; }
 mkdir -p "$OUT"
 read -r PW PH < <(sips -g pixelWidth -g pixelHeight "$HERE/../out/photos/$LANG_.jpg" | awk '/pixel/{print $2}' | xargs)
-case "$LANG_" in en) QUERY=coffee ;; id) QUERY=kopi ;; es) QUERY=farmacia ;; pt-BR) QUERY=padaria ;; esac
+case "$LANG_" in en) QUERY=coffee ;; id) QUERY=kopi ;; es) QUERY=farmacia ;; pt-BR) QUERY=padaria ;; de) QUERY=apotheke ;; fr) QUERY=pharmacie ;;
+  *) echo "FAIL: no search query for language $LANG_" >&2; exit 2 ;; esac
 label() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["tabs"][sys.argv[2]])' "$ROOT/apps/mobile/src/i18n/locales/$LANG_.json" "$1"; }
 
 adb_ reverse tcp:8081 tcp:8081 >/dev/null
