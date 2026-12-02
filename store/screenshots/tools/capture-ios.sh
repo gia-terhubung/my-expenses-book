@@ -126,6 +126,19 @@ def walk(e):
 for e in json.load(sys.stdin): walk(e)' "$@"
 }
 # The UI tree is sometimes empty right after a screen change: try up to three times.
+# iPadOS windowed apps: the AX tree is window-relative, so label taps miss. SCREEN_W set: when the app
+# window is narrower than the screen (anchored right, full height), tap its ••• and then the green
+# button to fill the screen.
+fill_window() {
+  local w
+  w=$(timeout 60 axe describe-ui --udid "$UDID" 2>/dev/null | python3 -c 'import json,sys
+for e in json.load(sys.stdin):
+    if e.get("role") == "AXApplication": print(int(e["frame"]["width"])); break' 2>/dev/null)
+  [ -n "$w" ] && [ "$w" -lt "$SCREEN_W" ] || return 0
+  local off=$((SCREEN_W - w))
+  tap $((off + 39)) 53; sleep 2; tap $((off + 104)) 53; sleep 4
+  echo "  window filled (was $w pt wide)"
+}
 tap_found() { local xy i; for i in 1 2 3; do xy=$(find_xy "$@" 2>/dev/null); [ -n "$xy" ] && { tap $xy; return 0; }; sleep 5; done; return 1; }
 # HOME_ROW_X / TRIP_ROW_X / SEARCH_ROW_X: a position, or "first" for the first list row.
 pick_row() { # <x or first> <y>
@@ -146,6 +159,7 @@ if [ "${FRESH:-}" = 1 ]; then
 fi
 # After a restart the first link lands on the launcher or the splash: open the app once first.
 [ -n "${REBOOT:-}" ] && fresh home
+[ -n "${SCREEN_W:-}" ] && { [ -n "${REBOOT:-}" ] || fresh home; fill_window; }
 # Equal Y_SWIPE_FROM and Y_SWIPE_TO means no scroll (a zero-length swipe would be a tap).
 want 01-review && { fresh review; [ "${Y_SWIPE_FROM:-700}" = "${Y_SWIPE_TO:-520}" ] || timeout 30 axe swipe --start-x "${X_MID:-220}" --start-y "${Y_SWIPE_FROM:-700}" --end-x "${X_MID:-220}" --end-y "${Y_SWIPE_TO:-520}" --udid "$UDID" >/dev/null 2>&1; sleep 3; shot 01-review; }
 # HOME_ROW_X/Y (split layouts): select a receipt so the detail pane is not empty.
