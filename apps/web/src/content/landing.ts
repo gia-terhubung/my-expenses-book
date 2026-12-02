@@ -120,7 +120,7 @@ export const features = {
     },
     {
       name: "Languages",
-      body: "The app is in English, Indonesian, Spanish and Brazilian Portuguese, and it reads receipts in many more languages.",
+      body: "The app is in English, Indonesian, Spanish, Brazilian Portuguese, German and French, and it reads receipts in many more languages.",
     },
   ],
 };

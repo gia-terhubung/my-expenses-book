@@ -82,6 +82,45 @@
         ],
         "privacyPolicyUrl": "https://meb.terhubung.app/privacy",
         "supportUrl": "https://meb.terhubung.app"
+      },
+      "de-DE": {
+        "title": "My Expenses Book",
+        "subtitle": "Privater Belegscanner",
+        "description": "Scannen Sie einen Beleg und erhalten Sie einen geordneten, durchsuchbaren Ausgabeneintrag: Händler, Datum, Summe, MwSt., Währung und Kategorie werden für Sie ausgelesen, Sie bestätigen nur noch.\n\nAlles bleibt auf Ihrem iPhone. Kein Konto, keine Werbung, kein Tracking. Datenbank und Bilder sind verschlüsselt, und Sie können die App mit Face ID, Fingerabdruck oder Gerätecode sperren.\n\n• Mehrseitige Belege scannen oder Fotos und Bildschirmfotos importieren\n• Summen, Daten und Währungen werden direkt auf dem Gerät erkannt, in vielen Sprachen\n• Mehrere Währungen: Belege in Fremdwährung werden zum Kurs des Kaufdatums umgerechnet\n• Ordner für Reisen und Projekte, dazu Ansichten nach Steuerjahr mit Summen\n• Schnelle Volltextsuche in Händlern, Notizen und Belegtext\n• Export als CSV oder PDF-Bericht für Spesenabrechnung und Steuererklärung\n• Verschlüsselte Backup-Datei, die Sie aufbewahren, wo Sie möchten, mit Wiederherstellen und Zusammenführen\n• Läuft auf Smartphones, Tablets und Foldables\n\nDas Netzwerk wird nur genutzt, um Wechselkurstabellen zu laden (Währungscodes und ein Datum, nie Ihre Daten), und für das freiwillige Trinkgeldglas über den App Store.",
+        "keywords": [
+          "Quittung",
+          "Kassenbon",
+          "Beleg",
+          "Ausgaben",
+          "Steuer",
+          "Spesen",
+          "Haushaltsbuch",
+          "Budget",
+          "Reisekosten",
+          "Währung",
+          "Rechnung"
+        ],
+        "privacyPolicyUrl": "https://meb.terhubung.app/privacy",
+        "supportUrl": "https://meb.terhubung.app"
+      },
+      "fr-FR": {
+        "title": "My Expenses Book",
+        "subtitle": "Scanner de reçus privé",
+        "description": "Scannez un reçu et obtenez une dépense structurée, facile à retrouver : commerçant, date, total, TVA, devise et catégorie sont lus pour vous, il ne vous reste qu’à confirmer.\n\nTout reste sur votre téléphone. Pas de compte, pas de publicité, aucun pistage. La base de données et les images sont chiffrées, et vous pouvez verrouiller l’app avec Face ID, votre empreinte digitale ou votre code.\n\n• Scannez des reçus de plusieurs pages ou importez photos et captures d’écran\n• Lecture sur l’appareil des totaux, dates et devises dans de nombreuses langues\n• Multidevise : les reçus en devise étrangère sont convertis au taux du jour de l’achat\n• Dossiers pour vos voyages et projets, et vues par année fiscale avec totaux\n• Recherche rapide en texte intégral parmi les commerçants, les notes et le texte des reçus\n• Export CSV ou rapport PDF pour vos notes de frais et vos impôts\n• Fichier de sauvegarde chiffré, à conserver où vous voulez, avec restauration et fusion\n• Fonctionne sur téléphones, tablettes et appareils pliables\n\nLe réseau ne sert qu’à télécharger les tables de taux de change (codes de devise et une date, jamais vos données) et aux pourboires facultatifs via l’App Store.",
+        "keywords": [
+          "ticket de caisse",
+          "dépenses",
+          "note de frais",
+          "impôts",
+          "budget",
+          "facture",
+          "devise",
+          "voyage",
+          "TVA",
+          "comptabilité"
+        ],
+        "privacyPolicyUrl": "https://meb.terhubung.app/privacy",
+        "supportUrl": "https://meb.terhubung.app"
       }
     }
   }

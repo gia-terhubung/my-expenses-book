@@ -1,6 +1,6 @@
 # Google Play listing: My Expenses Book
 
-Copy this into Play Console → Grow → Store presence → Main store listing. EN is the default listing. ID is a translation (Play Console → Translations → Add your own translation). ES (Spain) and PT-BR are translations too (added 2026-11-24).
+Copy this into Play Console → Grow → Store presence → Main store listing. EN is the default listing. ID is a translation (Play Console → Translations → Add your own translation). ES (Spain) and PT-BR are translations too (added 2026-11-24), and so are DE and FR (added 2026-12-02).
 
 - **App category:** Finance
 - **Tags (pick up to 5 in Console):** Expense tracking, Receipt scanner, Productivity, Travel, Tax
@@ -98,3 +98,49 @@ Tudo fica no seu celular. Sem conta, sem anúncios, sem rastreamento. O banco de
 • Funciona em celulares, tablets e dobráveis
 
 O app só usa a internet para baixar tabelas de câmbio (códigos de moeda e uma data, nunca seus dados) e para a gorjeta opcional pelo Google Play. O reconhecimento de texto no aparelho usa o Google ML Kit, que envia à Google dados de diagnóstico anônimos (nunca seus cupons).
+
+## Deutsch, Deutschland (de-DE)
+
+**App-Name:** My Expenses Book
+
+**Kurzbeschreibung (≤80):** Belege scannen und als Ausgaben durchsuchen. Privat, offline, ohne Konto.
+
+**Vollständige Beschreibung:**
+
+Scannen Sie einen Beleg und erhalten Sie einen geordneten, durchsuchbaren Ausgabeneintrag. My Expenses Book liest Händler, Datum, Summe, MwSt., Währung und Kategorie für Sie aus, Sie bestätigen nur noch.
+
+Alles bleibt auf Ihrem Smartphone. Kein Konto, keine Werbung, kein Tracking. Datenbank und Bilder sind verschlüsselt, und Sie können die App mit Fingerabdruck, Gesichtserkennung oder Geräte-PIN sperren.
+
+• Mehrseitige Belege scannen oder Fotos und Screenshots importieren
+• Summen, Daten und Währungen werden direkt auf dem Gerät erkannt, in vielen Sprachen
+• Mehrere Währungen: Belege in Fremdwährung werden zum Kurs des Kaufdatums umgerechnet
+• Ordner für Reisen und Projekte, dazu Ansichten nach Steuerjahr mit Summen
+• Schnelle Volltextsuche in Händlern, Notizen und Belegtext
+• Export als CSV oder PDF-Bericht für Spesenabrechnung und Steuererklärung
+• Verschlüsselte Backup-Datei, die Sie aufbewahren, wo Sie möchten, mit Wiederherstellen und Zusammenführen
+• Läuft auf Smartphones, Tablets und Foldables
+
+Die App nutzt das Netzwerk, um Wechselkurstabellen zu laden (ein Währungscode und ein Datum, nie Ihre Daten), und für das freiwillige Trinkgeldglas über Google Play. Die Texterkennung auf dem Gerät nutzt Google ML Kit, das anonyme Diagnosedaten an Google sendet (nie Ihre Belege).
+
+## Français, France (fr-FR)
+
+**Nom de l'app :** My Expenses Book
+
+**Description courte (≤80) :** Scannez vos reçus et retrouvez vos dépenses. Privé, hors ligne, sans compte.
+
+**Description complète :**
+
+Scannez un reçu et obtenez une dépense structurée, facile à retrouver. My Expenses Book lit pour vous le commerçant, la date, le total, la TVA, la devise et la catégorie : il ne vous reste qu’à confirmer.
+
+Tout reste sur votre téléphone. Pas de compte, pas de publicité, aucun pistage. La base de données et les images sont chiffrées, et vous pouvez verrouiller l’app avec votre empreinte digitale, votre visage ou le code PIN de l’appareil.
+
+• Scannez des reçus de plusieurs pages ou importez photos et captures d’écran
+• Lecture sur l’appareil des totaux, dates et devises dans de nombreuses langues
+• Multidevise : les reçus en devise étrangère sont convertis au taux du jour de l’achat
+• Dossiers pour vos voyages et projets, et vues par année fiscale avec totaux
+• Recherche rapide en texte intégral parmi les commerçants, les notes et le texte des reçus
+• Export CSV ou rapport PDF pour vos notes de frais et vos impôts
+• Fichier de sauvegarde chiffré, à conserver où vous voulez, avec restauration et fusion
+• Fonctionne sur téléphones, tablettes et appareils pliables
+
+L’app utilise le réseau pour télécharger les tables de taux de change (un code de devise et une date, jamais vos données) et pour les pourboires facultatifs via Google Play. La reconnaissance de texte sur l’appareil utilise Google ML Kit, qui envoie à Google des diagnostics anonymes (jamais vos reçus).
