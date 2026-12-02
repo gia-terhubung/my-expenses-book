@@ -8,6 +8,8 @@ const VISION_CODE: Record<Language, string> = {
   id: "id-ID",
   es: "es-ES",
   "pt-BR": "pt-BR",
+  de: "de-DE",
+  fr: "fr-FR",
 };
 
 /** Languages to pin for OCR (bake-off: never auto-detect). */

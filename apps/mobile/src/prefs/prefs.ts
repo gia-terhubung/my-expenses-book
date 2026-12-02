@@ -1,6 +1,6 @@
 import { useCallback, useRef, useSyncExternalStore } from "react";
 
-export type Language = "en" | "id" | "es" | "pt-BR";
+export type Language = "en" | "id" | "es" | "pt-BR" | "de" | "fr";
 /** Seconds of background time before re-lock; 0 = lock immediately. */
 export type LockTimeout = 0 | 60 | 300 | 900;
 /** Values stored by older builds ("language" | "currency" | "lock" | "done") stay valid. */

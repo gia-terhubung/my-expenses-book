@@ -41,7 +41,7 @@ const config: ExpoConfig = {
     "react-native-quick-crypto",
     // The translated languages, declared so iOS localizes its own controls (date picker months)
     // and the App Store lists them; Android gets per-app language in its settings.
-    ["expo-localization", { supportedLocales: ["en", "id", "es", "pt-BR"] }],
+    ["expo-localization", { supportedLocales: ["en", "id", "es", "pt-BR", "de", "fr"] }],
     ["expo-local-authentication", { faceIDPermission: "Allow $(PRODUCT_NAME) to unlock your receipts with Face ID." }],
     ["expo-sqlite", { useSQLCipher: true }],
     "expo-iap",

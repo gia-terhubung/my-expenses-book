@@ -9,5 +9,7 @@ describe("OCR_LANGUAGES", () => {
   it("adds the UI language's Vision code when different", () => {
     expect(OCR_LANGUAGES("es")).toEqual(["id-ID", "en-US", "es-ES"]);
     expect(OCR_LANGUAGES("pt-BR")).toEqual(["id-ID", "en-US", "pt-BR"]);
+    expect(OCR_LANGUAGES("de")).toEqual(["id-ID", "en-US", "de-DE"]);
+    expect(OCR_LANGUAGES("fr")).toEqual(["id-ID", "en-US", "fr-FR"]);
   });
 });

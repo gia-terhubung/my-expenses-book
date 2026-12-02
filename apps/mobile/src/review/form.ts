@@ -78,7 +78,7 @@ export function parseAmountInput(text: string, currency: string): number | null 
   }
 }
 
-/** The decimal mark people write in `locale` ("," in es and pt-BR, "." in en). */
+/** The decimal mark people write in `locale` ("," in es, pt-BR, de and fr, "." in en). */
 function decimalMark(locale: string | undefined): string {
   if (!locale) return ".";
   // format(), not formatToParts(): Hermes has no formatToParts (the review screen crashed).

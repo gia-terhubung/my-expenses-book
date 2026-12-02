@@ -12,4 +12,10 @@ describe("initI18n", () => {
     expect(i18n.t("does.not.exist", "x")).toBe("x");
     expect(i18n.t("settings.lockTimeoutMinutes", { count: 5, lng: "pt-BR" })).toBe("5 minutos");
   });
+  it("has German and French bundled", () => {
+    expect(i18n.t("settings.lockTimeoutMinutes", { count: 5, lng: "de" })).toBe("5 Minuten");
+    expect(i18n.t("settings.lockTimeoutMinutes", { count: 5, lng: "fr" })).toBe("5 minutes");
+    expect(i18n.t("categories.food_drink", { lng: "de" })).not.toBe(i18n.t("categories.food_drink", { lng: "en" }));
+    expect(i18n.t("categories.food_drink", { lng: "fr" })).not.toBe(i18n.t("categories.food_drink", { lng: "en" }));
+  });
 });

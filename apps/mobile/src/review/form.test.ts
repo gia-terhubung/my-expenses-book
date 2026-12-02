@@ -31,6 +31,11 @@ describe("review form helpers", () => {
     expect(amountText(2500000, "IDR", "id")).toBe("25000");
   });
 
+  it("amountText uses a comma in German and French", () => {
+    expect(amountText(2345, "EUR", "de")).toBe("23,45");
+    expect(amountText(2345, "EUR", "fr")).toBe("23,45");
+  });
+
   it("amountText works without Intl formatToParts (Hermes has none: the review screen crashed on device)", () => {
     const proto = Intl.NumberFormat.prototype as { formatToParts?: unknown };
     const saved = proto.formatToParts;

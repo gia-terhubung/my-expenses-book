@@ -1,7 +1,7 @@
 import { currencyExponent } from "@/money/currencies";
 import type { Language } from "@/prefs/prefs";
 
-export const SUPPORTED_LANGUAGES: readonly Language[] = ["en", "id", "es", "pt-BR"];
+export const SUPPORTED_LANGUAGES: readonly Language[] = ["en", "id", "es", "pt-BR", "de", "fr"];
 
 function matchLocale(tag: string, code: string | null): Language | null {
   const exact = SUPPORTED_LANGUAGES.find((l) => l.toLowerCase() === tag.toLowerCase());
@@ -11,6 +11,8 @@ function matchLocale(tag: string, code: string | null): Language | null {
   if (lang === "in" || lang === "id") return "id"; // legacy Android code "in"
   if (lang === "es") return "es";
   if (lang === "en") return "en";
+  if (lang === "de") return "de";
+  if (lang === "fr") return "fr";
   return null;
 }
 

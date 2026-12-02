@@ -4,7 +4,7 @@ const loc = (languageTag: string, languageCode: string | null) => ({ languageTag
 
 describe("resolveLanguage", () => {
   it("falls back to en for unsupported or empty", () => {
-    expect(resolveLanguage([loc("fr-FR", "fr")])).toBe("en");
+    expect(resolveLanguage([loc("it-IT", "it")])).toBe("en");
     expect(resolveLanguage([])).toBe("en");
   });
   it("maps regional variants", () => {
@@ -15,12 +15,20 @@ describe("resolveLanguage", () => {
     expect(resolveLanguage([loc("es-MX", "es")])).toBe("es");
     expect(resolveLanguage([loc("en-GB", "en")])).toBe("en");
   });
+  it("maps German and French regional variants", () => {
+    expect(resolveLanguage([loc("de-DE", "de")])).toBe("de");
+    expect(resolveLanguage([loc("de-AT", "de")])).toBe("de");
+    expect(resolveLanguage([loc("de-CH", "de")])).toBe("de");
+    expect(resolveLanguage([loc("fr-FR", "fr")])).toBe("fr");
+    expect(resolveLanguage([loc("fr-CA", "fr")])).toBe("fr");
+    expect(resolveLanguage([loc("fr_BE", null)])).toBe("fr");
+  });
   it("handles locale without region or with null languageCode", () => {
     expect(resolveLanguage([loc("es", "es")])).toBe("es");
     expect(resolveLanguage([loc("pt", null)])).toBe("pt-BR");
   });
   it("uses the first supported locale in preference order", () => {
-    expect(resolveLanguage([loc("fr-FR", "fr"), loc("es-ES", "es"), loc("id-ID", "id")])).toBe("es");
+    expect(resolveLanguage([loc("it-IT", "it"), loc("es-ES", "es"), loc("id-ID", "id")])).toBe("es");
   });
 });
 

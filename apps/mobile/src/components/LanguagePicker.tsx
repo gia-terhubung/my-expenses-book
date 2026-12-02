@@ -12,6 +12,8 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   id: "Bahasa Indonesia",
   es: "Español",
   "pt-BR": "Português (Brasil)",
+  de: "Deutsch",
+  fr: "Français",
 };
 
 export function LanguagePicker({ value, onChange }: { value: Language; onChange: (l: Language) => void }) {
