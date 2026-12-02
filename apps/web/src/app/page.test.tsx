@@ -16,11 +16,11 @@ describe("landing page", () => {
     render(<HomePage />);
     const h3 = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(h3.slice(0, 5)).toEqual([
-      "Know this month at a glance.",
-      "Every receipt, readable.",
-      "See where it goes.",
-      "Trips and projects, any currency.",
+      "Your monthly spending at a glance.",
+      "Every receipt photo, sharp and readable.",
+      "See where your money goes.",
       "Find any receipt in seconds.",
+      "Travel and projects, in any currency.",
     ]);
   });
 
@@ -28,7 +28,7 @@ describe("landing page", () => {
     render(<HomePage />);
     expect(screen.getByText("Folded")).toBeInTheDocument();
     expect(screen.getByText("Unfolded")).toBeInTheDocument();
-    expect(screen.getAllByRole("img").map((i) => i.getAttribute("width"))).toEqual(expect.arrayContaining(["560", "900"]));
+    expect(screen.getAllByRole("img").map((i) => i.getAttribute("width"))).toEqual(expect.arrayContaining(["560", "1144"]));
   });
 
   it("names the three network uses next to the privacy promise", () => {

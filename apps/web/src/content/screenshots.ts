@@ -30,7 +30,7 @@ export type Shot = {
 export const DEVICE_SIZE: Record<Device, { width: number; height: number }> = {
   iphone: { width: 780, height: 1695 },
   "duo-outer": { width: 560, height: 815 },
-  "duo-inner": { width: 900, height: 1279 },
+  "duo-inner": { width: 1144, height: 805 },
 };
 
 function shot(id: ShotId, device: Device, alt: string): Shot {
@@ -68,7 +68,7 @@ export const SHOTS: Record<ShotId, Shot> = {
   "duo-inner-home": shot(
     "duo-inner-home",
     "duo-inner",
-    "The home screen on the unfolded iPhone Duo, in the wide layout with a side rail.",
+    "The unfolded iPhone Duo held sideways: the month's receipts listed on the left, the open Blue Door Coffee receipt on the right, and a side rail.",
   ),
 };
 

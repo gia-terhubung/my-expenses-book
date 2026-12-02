@@ -19,8 +19,8 @@ describe("PhoneShot", () => {
   it("uses the Duo inner size and frame", () => {
     const { container } = render(<PhoneShot id="duo-inner-home" />);
     const img = screen.getByRole("img");
-    expect(img).toHaveAttribute("width", "900");
-    expect(img).toHaveAttribute("height", "1279");
+    expect(img).toHaveAttribute("width", "1144");
+    expect(img).toHaveAttribute("height", "805");
     expect(container.querySelector("[data-device]")).toHaveAttribute("data-device", "duo-inner");
   });
 

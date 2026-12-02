@@ -6,13 +6,25 @@
   display: grid;
   align-items: end;
   gap: var(--space-4);
-  max-width: 760px;
+  max-width: 880px;
   margin-top: var(--space-7);
 }
 
 .figure {
   margin: 0;
   min-width: 0;
+}
+
+/* Narrow phones: one screen per row, each at its true share of the widest one. */
+@media (max-width: 599px) {
+  .pair {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-6);
+  }
+
+  .figure {
+    width: calc(var(--share, 1) * 100%);
+  }
 }
 
 .figure figcaption {

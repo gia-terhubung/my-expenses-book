@@ -11,7 +11,8 @@ const RAW = "../../store/screenshots/raw";
 const DEVICES = {
   iphone: { src: [1320, 2868], out: [780, 1695] },
   "duo-outer": { src: [1398, 2034], out: [560, 815] },
-  "duo-inner": { src: [2007, 2853], out: [900, 1279] },
+  // Held sideways (landscape), at the same scale as the outer screen so the pair keeps true relative size.
+  "duo-inner": { src: [2853, 2007], out: [1144, 805] },
 };
 
 const SHOTS = [

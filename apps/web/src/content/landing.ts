@@ -26,28 +26,28 @@ export const story = {
   scenes: [
     {
       shot: "home" as ShotId,
-      title: "Know this month at a glance.",
+      title: "Your monthly spending at a glance.",
       body: "The green slip on the home screen holds this month's total, the tax year so far and the change against last month, with the split by category. The month's receipts are listed below it.",
     },
     {
       shot: "zoom" as ShotId,
-      title: "Every receipt, readable.",
+      title: "Every receipt photo, sharp and readable.",
       body: "Each record keeps the photo of its receipt. Open it full screen and zoom in, so the small print stays readable long after the paper has faded.",
     },
     {
       shot: "stats" as ShotId,
-      title: "See where it goes.",
+      title: "See where your money goes.",
       body: "Compare this month with the last one, and see the last six months, your categories and your top merchants.",
-    },
-    {
-      shot: "trip" as ShotId,
-      title: "Trips and projects, any currency.",
-      body: "Put a trip or a project in its own folder. Each receipt keeps its own currency and is converted to your home currency at the rate of the purchase date. Export the folder for the expense claim.",
     },
     {
       shot: "search" as ShotId,
       title: "Find any receipt in seconds.",
       body: "Search merchants, notes and the text printed on the receipt itself, then narrow the results with filters.",
+    },
+    {
+      shot: "trip" as ShotId,
+      title: "Travel and projects, in any currency.",
+      body: "Put a trip or a project in its own folder. Each receipt keeps its own currency and is converted to your home currency at the rate of the purchase date. Export the folder for the expense claim.",
     },
   ],
 };
@@ -55,7 +55,7 @@ export const story = {
 export const devices = {
   id: "fits-your-screen",
   title: "Fits your screen",
-  body: "On iPhone Duo the book follows the fold: the phone layout on the outer screen, and a wide layout with a side rail when you open it. It adapts the same way to iPad and to Android tablets and foldables.",
+  body: "On iPhone Duo the book follows the fold: the phone layout on the outer screen, and the list and the open receipt side by side when you unfold it. It adapts the same way to iPad and to Android tablets and foldables.",
   shots: [
     { shot: "duo-outer-home" as ShotId, caption: "Folded" },
     { shot: "duo-inner-home" as ShotId, caption: "Unfolded" },
