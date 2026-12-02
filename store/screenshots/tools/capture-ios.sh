@@ -52,10 +52,17 @@ done
 for k in EXDevMenuShowsAtLaunch EXDevMenuShowFloatingActionButton; do
   timeout 20 xcrun simctl spawn "$UDID" defaults write "$BUNDLE" "$k" -bool NO
 done
+# Light mode like the approved sets, and no autocorrect: the English keyboard turned "apotheke"
+# into "apothecaries".
+timeout 20 xcrun simctl ui "$UDID" appearance light >/dev/null 2>&1
+for k in KeyboardAutocorrection KeyboardPrediction; do
+  timeout 20 xcrun simctl spawn "$UDID" defaults write com.apple.Preferences "$k" -bool NO
+done
 read -r PW PH < <(sips -g pixelWidth -g pixelHeight "$(dirname "$0")/../out/photos/$LANG_.jpg" | awk '/pixel/{print $2}' | xargs)
 case "$LANG_" in en) QUERY=coffee ;; id) QUERY=kopi ;; es) QUERY=farmacia ;; pt-BR) QUERY=padaria ;; de) QUERY=apotheke ;;
-  # axe types US key positions and the French simulator keyboard is AZERTY: q→a, ;→m gives "pharmacie".
-  fr) QUERY="phqr;qcie" ;;
+  # axe types US key positions; a French simulator may use AZERTY or QWERTY, so the French query
+  # avoids the letters the two layouts swap (a q z w m).
+  fr) QUERY=rive ;;
   *) echo "FAIL: no search query for language $LANG_" >&2; exit 2 ;; esac
 # The simulator's region per store, so native controls (the date chip) use that country's order.
 case "$LANG_" in en) LOC=en_US; L1=en-US ;; id) LOC=id_ID; L1=id ;; es) LOC=es_ES; L1=es-ES ;; pt-BR) LOC=pt_BR; L1=pt-BR ;; de) LOC=de_DE; L1=de-DE ;; fr) LOC=fr_FR; L1=fr-FR ;; esac
@@ -68,6 +75,9 @@ if [ "${REBOOT:-}" = springboard ]; then
   timeout 30 xcrun simctl spawn "$UDID" launchctl kickstart -k user/foreground/com.apple.SpringBoard >/dev/null 2>&1 ||
     timeout 30 xcrun simctl spawn "$UDID" launchctl kickstart -k system/com.apple.SpringBoard >/dev/null 2>&1
   sleep 25
+  # Read accessibility only once the displays answer again: an early read can break it until reboot.
+  for _ in $(seq 1 20); do timeout 20 axe displays --udid "$UDID" >/dev/null 2>&1 && break; sleep 3; done
+  sleep 5
 elif [ "${REBOOT:-}" = 1 ]; then
   timeout 60 xcrun simctl shutdown "$UDID" >/dev/null 2>&1
   timeout 120 xcrun simctl boot "$UDID" >/dev/null 2>&1
@@ -101,7 +111,7 @@ tap() { timeout 30 axe tap -x "$1" -y "$2" --udid "$UDID" >/dev/null 2>&1; }
 # Centre of the first element matching: tab <name> (the tab-bar button) or row (a list row:
 # "<day>, <merchant>, …"). Rows and tabs move with the layout and the language.
 find_xy() {
-  timeout 30 axe describe-ui --udid "$UDID" 2>/dev/null | python3 -c '
+  timeout 60 axe describe-ui --udid "$UDID" 2>/dev/null | python3 -c '
 import json, re, sys
 kind, name = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "")
 def hit(e):
@@ -116,7 +126,7 @@ def walk(e):
 for e in json.load(sys.stdin): walk(e)' "$@"
 }
 # The UI tree is sometimes empty right after a screen change: try up to three times.
-tap_found() { local xy i; for i in 1 2 3; do xy=$(find_xy "$@" 2>/dev/null); [ -n "$xy" ] && { tap $xy; return 0; }; sleep 2; done; return 1; }
+tap_found() { local xy i; for i in 1 2 3; do xy=$(find_xy "$@" 2>/dev/null); [ -n "$xy" ] && { tap $xy; return 0; }; sleep 5; done; return 1; }
 # HOME_ROW_X / TRIP_ROW_X / SEARCH_ROW_X: a position, or "first" for the first list row.
 pick_row() { # <x or first> <y>
   if [ "$1" = first ]; then tap_found row; else tap "$1" "$2"; fi
@@ -147,7 +157,9 @@ want 03-zoom && { fresh review
   sleep 4; shot 03-zoom; }
 want 04-stats && { fresh stats; shot 04-stats; }
 want 05-trip && { fresh trip; [ -n "${TRIP_ROW_X:-}" ] && { pick_row "$TRIP_ROW_X" "${TRIP_ROW_Y:-}"; sleep 3; }; shot 05-trip; }
-want 06-search && { fresh home; tap_found tab "$(label "$LANG_" search)"; sleep 3; tap "${X_FIELD:-180}" "${Y_FIELD:-117}"; sleep 2
+want 06-search && { fresh home
+# Never type without the search tab: the letters would reach the dev app as shortcuts (perf monitor).
+tap_found tab "$(label "$LANG_" search)" || { echo "FAIL: search tab not found" >&2; exit 1; }; sleep 3; tap "${X_FIELD:-180}" "${Y_FIELD:-117}"; sleep 2
 timeout 30 axe type "$QUERY" --udid "$UDID" >/dev/null 2>&1; sleep 3
 tap "${X_BLANK:-${X_MID:-220}}" "${Y_BLANK:-60}"; sleep 2
 [ -n "${SEARCH_ROW_X:-}" ] && { pick_row "$SEARCH_ROW_X" "${SEARCH_ROW_Y:-}"; sleep 3; }
