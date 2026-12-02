@@ -93,6 +93,18 @@ describe("StatsScreen month starts on", () => {
 });
 
 describe("StatsScreen", () => {
+  it("pace head is bold once in French, where a no-break space comes before %", async () => {
+    seed("Taxi", "2026-11-10", 500000);
+    seed("Taxi", "2026-10-05", 100000);
+    await i18n.changeLanguage("fr");
+    try {
+      await render(<StatsScreen now={now} />);
+      expect(screen.getByTestId("stats-pace-pct")).toHaveTextContent("▲ 400 %"); // the matcher folds the no-break space
+      expect(screen.getByTestId("stats-pace")).toHaveTextContent(/^▲ 400 % vs octobre au jour 16 \(/);
+    } finally {
+      await i18n.changeLanguage("en");
+    }
+  });
   it("Bulan shows period total, 6 month bars, categories, merchants", async () => {
     const trip = createFolder(mockDb, { name: "Demo Trip Bali", kind: "trip" });
     seed("Harbor Hotel", "2026-11-03", 300000, { categoryId: "default:lodging", folderId: trip.id });

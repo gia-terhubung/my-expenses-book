@@ -129,7 +129,6 @@ export function StatsScreen({ now = clockNow }: { now?: () => Date }) {
   const runningDay = mode === "month" ? dayNum : shortDate(today);
   const pct = pacePercent(data.paceNow, data.pacePrev);
   const arrow = pct === null ? "" : pct > 0 ? "▲" : pct < 0 ? "▼" : "=";
-  const paceHead = pct === null ? "" : `${arrow} ${Math.abs(pct)}%`;
   const paceText =
     pct === null
       ? ""
@@ -146,6 +145,9 @@ export function StatsScreen({ now = clockNow }: { now?: () => Date }) {
             period: taxYearLabel(data.ty - 1, startMonth),
             date: shortDate(data.pace.previous.to),
           });
+  // Bold head: the translation up to its first "%" ("▲ 12%", French "▲ 12 %" with a no-break space).
+  const paceCut = paceText.indexOf("%") + 1;
+  const paceHead = paceCut > 0 ? paceText.slice(0, paceCut) : "";
   const amount = slipAmountText(data.total.homeMinor, home, locale);
 
   const bars: MonthBar[] = data.months.map((m) => {
@@ -296,9 +298,11 @@ export function StatsScreen({ now = clockNow }: { now?: () => Date }) {
                   <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs }}>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text testID="stats-pace" style={[small, muted, { marginTop: 2 }]}>
-                        {paceText.startsWith(paceHead) ? (
+                        {paceHead ? (
                           <>
-                            <Text style={{ color: colors.text, fontWeight: "700" }}>{paceHead}</Text>
+                            <Text testID="stats-pace-pct" style={{ color: colors.text, fontWeight: "700" }}>
+                              {paceHead}
+                            </Text>
                             {paceText.slice(paceHead.length)}
                           </>
                         ) : (

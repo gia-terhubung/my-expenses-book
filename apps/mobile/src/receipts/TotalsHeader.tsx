@@ -122,7 +122,6 @@ export function TotalsHeader() {
   };
   const pct = pacePercent(stats.paceNow, stats.pacePrev);
   const arrow = pct === null ? "" : pct > 0 ? "▲" : pct < 0 ? "▼" : "=";
-  const paceHead = pct === null ? "" : `${arrow} ${Math.abs(pct)}%`;
   const paceText =
     pct === null
       ? ""
@@ -134,6 +133,10 @@ export function TotalsHeader() {
           ),
           day: String(Number(stats.pace.previous.to.slice(8, 10))),
         });
+  // The highlighted head is the translation up to its first "%", so "▲ 12%" and French "▲ 12 %"
+  // (no-break space) both split cleanly; without a "%" the whole line is the head.
+  const paceCut = paceText.indexOf("%") + 1;
+  const paceHead = paceCut > 0 ? paceText.slice(0, paceCut) : paceText;
   const segmentOpacity = [1, 0.8, 0.6, 0.35];
   const segments = stats.strip.map((s, i) => ({
     key: s.categoryId ?? "none",
@@ -191,7 +194,7 @@ export function TotalsHeader() {
           <Text testID="slip-pace-pct" style={{ color: colors.highlight, fontFamily: FONTS.bold }}>
             {paceHead}
           </Text>
-          {paceText.startsWith(paceHead) ? paceText.slice(paceHead.length) : ` ${paceText}`}
+          {paceText.slice(paceHead.length)}
         </Text>
       ) : null}
       {!short && segments.length > 0 ? (

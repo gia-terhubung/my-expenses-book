@@ -96,6 +96,19 @@ describe("TotalsHeader pay period", () => {
 });
 
 describe("TotalsHeader slip stats", () => {
+  it("pace line shows the percent once in French, where a no-break space comes before %", async () => {
+    fixToday("2026-11-16T05:00:00Z");
+    seedOn("2026-10-10", 1_000_000);
+    seedOn("2026-11-05", 1_120_000);
+    await act(async () => void setLanguage("fr"));
+    try {
+      await render(<TotalsHeader />);
+      expect(screen.getByTestId("slip-pace")).toHaveTextContent("▲ 12 % vs octobre (au jour 16)"); // the matcher folds the no-break space
+      expect(screen.getByTestId("slip-pace-pct")).toHaveTextContent("▲ 12 %");
+    } finally {
+      await act(async () => void setLanguage("en"));
+    }
+  });
   it("pace line shows ▲ 12% dibanding Oktober (s.d. tgl 16)", async () => {
     fixToday("2026-11-16T05:00:00Z");
     seedOn("2026-10-10", 1_000_000);
