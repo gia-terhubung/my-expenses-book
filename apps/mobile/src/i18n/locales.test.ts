@@ -1,5 +1,7 @@
+import de from "./locales/de.json";
 import en from "./locales/en.json";
 import es from "./locales/es.json";
+import fr from "./locales/fr.json";
 import id from "./locales/id.json";
 import ptBR from "./locales/pt-BR.json";
 
@@ -20,10 +22,10 @@ const CATEGORY_KEYS = [
 
 describe("locales", () => {
   const enFlat = flatten(en);
-  it.each([["id", id], ["es", es], ["pt-BR", ptBR]])("%s has exactly the en key set", (_n, l) => {
+  it.each([["id", id], ["es", es], ["pt-BR", ptBR], ["de", de], ["fr", fr]])("%s has exactly the en key set", (_n, l) => {
     expect(Object.keys(flatten(l)).sort()).toEqual(Object.keys(enFlat).sort());
   });
-  it.each([["en", en], ["id", id], ["es", es], ["pt-BR", ptBR]])("%s has no empty strings", (_n, l) => {
+  it.each([["en", en], ["id", id], ["es", es], ["pt-BR", ptBR], ["de", de], ["fr", fr]])("%s has no empty strings", (_n, l) => {
     for (const v of Object.values(flatten(l))) expect(v.trim()).not.toBe("");
   });
   it("covers the default categories and required namespaces", () => {
@@ -34,7 +36,7 @@ describe("locales", () => {
   });
   it("keeps interpolation placeholders consistent", () => {
     const ph = (s: string) => (s.match(/\{\{\w+\}\}/g) ?? []).sort().join();
-    for (const l of [id, es, ptBR]) {
+    for (const l of [id, es, ptBR, de, fr]) {
       const f = flatten(l);
       for (const [k, v] of Object.entries(enFlat)) expect(ph(f[k])).toBe(ph(v));
     }
