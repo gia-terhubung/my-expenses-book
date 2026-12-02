@@ -69,7 +69,7 @@ body {
   background: var(--ink);
 }
 
-/* Paper receipt (00-free, 01-private): mono print, torn top and bottom, TOTAL on the highlighter. */
+/* Paper receipt (00-free, 01-private): mono print, torn top and bottom, TOTAL (German SUMME) on the highlighter. */
 .receipt {
   position: absolute;
   box-sizing: border-box;

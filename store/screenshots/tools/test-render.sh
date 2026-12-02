@@ -111,6 +111,24 @@ done <<LIST
 01-private private-receipt.json fr 2007 2853
 LIST
 
+# every language's slip puts its total row (TOTAL, German SUMME) on the highlighter, on the slides
+# and the feature graphic
+totals_of() { # page slip lang: number of highlighted total rows in the rendered page
+  python3 -c '
+import json,os,sys,urllib.parse as u
+page,slip,lang=sys.argv[1:4]
+q={"w":1320,"h":2868,"device":"receipt","caption":"Hi","lines":json.dumps(json.load(open(slip))[lang],ensure_ascii=False)}
+print("file://"+os.path.abspath(page)+"?"+u.urlencode(q))' "$@" |
+  { read -r url; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --allow-file-access-from-files --virtual-time-budget=5000 --window-size=1320,2868 --dump-dom "$url" 2>/dev/null; } |
+  grep -o 'class="row total"' | wc -l | tr -d ' '
+}
+for lang in en id es pt-BR de fr; do
+  for pair in slide.html:zero-receipt.json slide.html:private-receipt.json feature.html:zero-receipt.json; do
+    got=$(totals_of "tools/slide/${pair%%:*}" "${pair#*:}" "$lang")
+    [ "$got" = 1 ] && pass "total highlighted: $lang ${pair}" || fail "total highlighted: $lang ${pair}" "got $got rows"
+  done
+done
+
 # Play feature graphic: 1024 x 500, yellow, new copy that says what the app is
 for lang in en id es pt-BR de fr; do
   out="$T/feature-$lang.png"

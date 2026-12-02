@@ -76,8 +76,8 @@
       const [label, value] = line.split("\t");
       if (line === "") row.className = "gap";
       else if (value === undefined) row.className = i === 0 ? "head" : "foot";
-      else row.className = label.startsWith("TOTAL") ? "row total" : "row";
-      if (label.startsWith("TOTAL")) card.append(Object.assign(document.createElement("div"), { className: "rule" }));
+      else row.className = /^(TOTAL|SUMME)\b/.test(label) ? "row total" : "row";
+      if (/^(TOTAL|SUMME)\b/.test(label)) card.append(Object.assign(document.createElement("div"), { className: "rule" }));
       if (value === undefined) row.textContent = line;
       else row.append(Object.assign(document.createElement("span"), { textContent: label }), Object.assign(document.createElement("span"), { textContent: value }));
       card.append(row);

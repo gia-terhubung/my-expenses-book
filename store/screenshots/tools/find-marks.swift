@@ -41,7 +41,10 @@ for path in CommandLine.arguments.dropFirst() {
     failed = true; continue
   }
   // The row: everything whose vertical centre is within half the label's height of the label's.
-  let row = all.filter { abs($0.box.midY - label.box.midY) < label.box.height / 2 }
+  // If that holds no amount (a tilted photo puts it lower, Redmi de), allow a whole height.
+  let near = { (k: CGFloat) in all.filter { abs($0.box.midY - label.box.midY) < label.box.height * k } }
+  let half = near(0.5)
+  let row = half.contains { !digits($0.text).isEmpty } ? half : near(1)
   let rowBox = row.map(\.box).reduce(label.box) { $0.union($1) }
   let amount = row.map { digits($0.text) }.filter { !$0.isEmpty }.last ?? ""
   // The field: text with the same digits that starts outside the receipt row's horizontal span
