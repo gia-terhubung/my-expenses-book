@@ -7,7 +7,7 @@ import { parseHeuristic } from "@/parsing/heuristics";
 
 import slips from "./storeShotSlips.json";
 
-import { SHOT_LANGS, STORE_SHOTS, seedStoreShots } from "./storeShots";
+import { SHOT_LANGS, STORE_SHOTS, seedStoreShots, shotClock } from "./storeShots";
 
 const TODAY = "2026-11-24";
 
@@ -125,5 +125,14 @@ describe("seedStoreShots", () => {
     expect(rows).toHaveLength(r.inserted);
     expect(rows.every((x) => x.homeCurrencyAtSave === "BRL" || x.status === "draft")).toBe(true);
     expect(listFolders(db).map((f) => f.name).sort()).toEqual(STORE_SHOTS["pt-BR"].folders.map((f) => f.name).sort());
+  });
+});
+
+describe("shotClock", () => {
+  it("moves the app clock to the seeded day, a minute after the draft, in the set's zone", () => {
+    const real = Date.UTC(2026, 11, 2, 22, 0); // captures made on 2 Dec still show 24 Nov
+    const c = shotClock("de", TODAY, real);
+    expect(new Date(real + c.offsetMs).toISOString()).toBe("2026-11-24T17:41:00.000Z"); // 18:41 in Berlin
+    expect(c.tz).toBe("Europe/Berlin");
   });
 });

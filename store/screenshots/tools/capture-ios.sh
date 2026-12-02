@@ -113,7 +113,8 @@ def walk(e):
     for c in e.get("children") or []: walk(c)
 for e in json.load(sys.stdin): walk(e)' "$@"
 }
-tap_found() { local xy; xy=$(find_xy "$@"); [ -n "$xy" ] && tap $xy; }
+# The UI tree is sometimes empty right after a screen change: try up to three times.
+tap_found() { local xy i; for i in 1 2 3; do xy=$(find_xy "$@" 2>/dev/null); [ -n "$xy" ] && { tap $xy; return 0; }; sleep 2; done; return 1; }
 # HOME_ROW_X / TRIP_ROW_X / SEARCH_ROW_X: a position, or "first" for the first list row.
 pick_row() { # <x or first> <y>
   if [ "$1" = first ]; then tap_found row; else tap "$1" "$2"; fi

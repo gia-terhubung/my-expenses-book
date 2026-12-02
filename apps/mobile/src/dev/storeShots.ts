@@ -7,6 +7,7 @@ import { notifyDataChanged } from "@/db/changes";
 import { newId } from "@/db/ids";
 import { createFolder } from "@/db/repositories/folders";
 import { folders, receiptPages, receipts } from "@/db/schema";
+import type { DevClock } from "@/dates/clock";
 import type { AppDb } from "@/db/types";
 import type { Language } from "@/prefs/prefs";
 import { currencyExponent } from "@/money/currencies";
@@ -341,6 +342,17 @@ function dayIn(today: string, monthsBack: number, day: number): string {
 }
 
 const TIMES = ["08:12", "12:40", "17:55", "09:30", "13:05", "19:22", "10:48", "20:10", "07:58", "15:34"];
+
+/**
+ * The dev clock for a capture: one minute after the draft on `today`, in the set's zone, so Home's
+ * "this month" and Stats show the seeded month whatever day the screenshots are taken.
+ */
+export function shotClock(lang: ShotLang, today: string, realNowMs: number): DevClock {
+  const set = STORE_SHOTS[lang];
+  const [hh, mm] = set.draft.time.split(":").map(Number) as [number, number];
+  const { utc } = stamp(today, `${pad(hh + Math.floor((mm + 1) / 60))}:${pad((mm + 1) % 60)}`, set.tz);
+  return { offsetMs: utc - realNowMs, tz: set.tz };
+}
 
 export class RealDataError extends Error {}
 

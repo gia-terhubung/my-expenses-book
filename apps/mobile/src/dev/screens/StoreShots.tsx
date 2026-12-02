@@ -1,14 +1,15 @@
 // Dev-only: myexpensesbook://dev/store-shots?lang=<en|id|es|pt-BR|de|fr>&photo=<url>&w=<px>&h=<px>&then=<home|review|stats|trip>
 // Seeds the store-screenshot data for one language (refuses on a database with real receipts),
 // sets language, home currency and a finished onboarding, attaches the review draft's photo
-// (fetched from `photo`, e.g. a local http server), then opens Home.
+// (fetched from `photo`, e.g. a local http server), pins the dev clock to `today`, then opens Home.
 import { router, useLocalSearchParams, type Href } from "expo-router";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
+import { setDevClock } from "@/dates/clock";
 import { useDb } from "@/db/DatabaseProvider";
 import { createPage } from "@/db/repositories/pages";
-import { SHOT_LANGS, seedStoreShots, STORE_SHOTS, type ShotLang } from "@/dev/storeShots";
+import { SHOT_LANGS, seedStoreShots, shotClock, STORE_SHOTS, type ShotLang } from "@/dev/storeShots";
 import { useImageStore } from "@/images/ImageStoreProvider";
 import { usePrefs } from "@/prefs/PrefsProvider";
 
@@ -32,6 +33,8 @@ export default function StoreShots() {
     (async () => {
       const set = STORE_SHOTS[l];
       const day = today ?? new Date().toISOString().slice(0, 10);
+      // Pin the app clock to the seeded day, so Home and Stats show that month on any capture date.
+      if (today) setDevClock(shotClock(l, today, Date.now()));
       const { draftId, tripId } = seedStoreShots(db, l, day);
       if (photo) {
         const bytes = new Uint8Array(await (await fetch(photo)).arrayBuffer());
