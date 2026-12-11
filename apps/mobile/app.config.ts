@@ -33,6 +33,9 @@ const config: ExpoConfig = {
       "android.permission.READ_EXTERNAL_STORAGE",
       "android.permission.WRITE_EXTERNAL_STORAGE",
       "android.permission.SYSTEM_ALERT_WINDOW",
+      // expo-screen-capture asks for it (Android 13) only for screenshot listeners; the app only
+      // blocks capture. Photo import uses the system photo picker, which needs no permission.
+      "android.permission.READ_MEDIA_IMAGES",
     ],
   },
   plugins: [
