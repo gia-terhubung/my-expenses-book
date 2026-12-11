@@ -11,6 +11,7 @@
       "en-US": {
         "title": "My Expenses Book",
         "subtitle": "Private receipt scanner",
+        "promoText": "Scan a receipt, confirm, done. Your expenses stay encrypted on your phone: no account, no ads, no tracking. Free, with every feature included.",
         "description": "Scan a receipt and get a structured, searchable expense record: merchant, date, total, tax, currency and category are read for you, and you only confirm.\n\nEverything stays on your phone. No account, no ads, no tracking. The database and images are encrypted, and you can lock the app with Face ID, fingerprint or your passcode.\n\n• Scan multi-page receipts or import photos and screenshots\n• On-device reading of totals, dates and currencies in many languages\n• Multi-currency: foreign receipts are converted at the rate of the purchase date\n• Folders for trips and projects, plus tax-year views with totals\n• Fast full-text search across merchants, notes and receipt text\n• Export CSV or a PDF report for expense claims and taxes\n• Encrypted backup file you keep wherever you like, with restore and merge\n• Works on phones, tablets and foldables\n\nThe only network use is downloading exchange-rate tables (currency codes and a date, never your data) and the optional tip jar through the App Store.",
         "keywords": [
           "receipt",
@@ -30,6 +31,7 @@
       "id": {
         "title": "My Expenses Book",
         "subtitle": "Pemindai struk yang privat",
+        "promoText": "Pindai struk, konfirmasi, selesai. Pengeluaran Anda tetap terenkripsi di ponsel Anda: tanpa akun, tanpa iklan, tanpa pelacakan. Gratis, dengan semua fitur.",
         "description": "Pindai struk dan dapatkan catatan pengeluaran yang rapi dan bisa dicari: nama toko, tanggal, total, pajak, mata uang, dan kategori terbaca otomatis, Anda tinggal mengonfirmasi.\n\nSemuanya tetap di ponsel Anda. Tanpa akun, tanpa iklan, tanpa pelacakan. Database dan gambar dienkripsi, dan aplikasi bisa dikunci dengan Face ID, sidik jari, atau kode sandi.\n\n• Pindai struk beberapa halaman atau impor foto dan tangkapan layar\n• Membaca total, tanggal, dan mata uang di perangkat, dalam banyak bahasa\n• Multi mata uang: struk asing dikonversi dengan kurs tanggal pembelian\n• Folder untuk perjalanan dan proyek, plus tampilan tahun pajak dengan total\n• Pencarian cepat di nama toko, catatan, dan teks struk\n• Ekspor CSV atau laporan PDF untuk klaim dan pajak\n• File cadangan terenkripsi yang Anda simpan di mana saja, bisa dipulihkan atau digabung\n• Berjalan di ponsel, tablet, dan perangkat lipat\n\nKoneksi jaringan hanya untuk mengunduh tabel kurs (kode mata uang dan tanggal, bukan data Anda) dan kotak tip opsional lewat App Store.",
         "keywords": [
           "struk",
@@ -49,6 +51,7 @@
       "es-ES": {
         "title": "My Expenses Book",
         "subtitle": "Escáner de tickets privado",
+        "promoText": "Escanea un ticket, confirma y listo. Tus gastos se quedan cifrados en tu móvil: sin cuenta, sin anuncios, sin rastreo. Gratis, con todas las funciones.",
         "description": "Escanea un ticket y obtén un registro de gasto ordenado y fácil de buscar: el comercio, la fecha, el total, el IVA, la moneda y la categoría se leen solos, y tú solo confirmas.\n\nTodo se queda en tu móvil. Sin cuenta, sin anuncios, sin rastreo. La base de datos y las imágenes van cifradas, y puedes bloquear la app con Face ID, huella o código.\n\n• Escanea tickets de varias páginas o importa fotos y capturas\n• Lee totales, fechas y monedas en el propio dispositivo, en muchos idiomas\n• Multimoneda: los tickets en otra moneda se convierten al cambio del día de la compra\n• Carpetas para viajes y proyectos, y vista por año fiscal con totales\n• Búsqueda rápida por comercio, notas y texto del ticket\n• Exporta CSV o un informe PDF para notas de gastos y la declaración de la renta\n• Copia de seguridad cifrada que guardas donde quieras, con restauración y fusión\n• Funciona en móviles, tabletas y plegables\n\nLa app solo usa la red para descargar tablas de tipos de cambio (códigos de moneda y una fecha, nunca tus datos) y para la propina opcional a través del App Store.",
         "keywords": [
           "ticket",
@@ -68,6 +71,7 @@
       "pt-BR": {
         "title": "My Expenses Book",
         "subtitle": "Scanner de cupons privado",
+        "promoText": "Fotografe um cupom, confirme e pronto. Suas despesas ficam criptografadas no seu celular: sem conta, sem anúncios, sem rastreamento. Grátis, com todos os recursos.",
         "description": "Fotografe um cupom fiscal e tenha um registro de despesa organizado e fácil de buscar: estabelecimento, data, total, impostos, moeda e categoria são lidos para você, e você só confirma.\n\nTudo fica no seu celular. Sem conta, sem anúncios, sem rastreamento. O banco de dados e as imagens são criptografados, e você pode bloquear o app com Face ID, digital ou senha.\n\n• Escaneie cupons de várias páginas ou importe fotos e prints\n• Leitura de totais, datas e moedas no próprio aparelho, em vários idiomas\n• Várias moedas: cupons estrangeiros são convertidos pela cotação do dia da compra\n• Pastas para viagens e projetos, e visão por ano fiscal com totais\n• Busca rápida por estabelecimento, anotações e texto do cupom\n• Exporte CSV ou um relatório em PDF para reembolso e imposto de renda\n• Backup criptografado que você guarda onde quiser, com restauração e mesclagem\n• Funciona em celulares, tablets e dobráveis\n\nO app só usa a internet para baixar tabelas de câmbio (códigos de moeda e uma data, nunca seus dados) e para a gorjeta opcional pela App Store.",
         "keywords": [
           "cupom",
@@ -87,6 +91,7 @@
       "de-DE": {
         "title": "My Expenses Book",
         "subtitle": "Privater Belegscanner",
+        "promoText": "Beleg scannen, bestätigen, fertig. Ihre Ausgaben bleiben verschlüsselt auf Ihrem iPhone: kein Konto, keine Werbung, kein Tracking. Kostenlos, mit allen Funktionen.",
         "description": "Scannen Sie einen Beleg und erhalten Sie einen geordneten, durchsuchbaren Ausgabeneintrag: Händler, Datum, Summe, MwSt., Währung und Kategorie werden für Sie ausgelesen, Sie bestätigen nur noch.\n\nAlles bleibt auf Ihrem iPhone. Kein Konto, keine Werbung, kein Tracking. Datenbank und Bilder sind verschlüsselt, und Sie können die App mit Face ID, Fingerabdruck oder Gerätecode sperren.\n\n• Mehrseitige Belege scannen oder Fotos und Bildschirmfotos importieren\n• Summen, Daten und Währungen werden direkt auf dem Gerät erkannt, in vielen Sprachen\n• Mehrere Währungen: Belege in Fremdwährung werden zum Kurs des Kaufdatums umgerechnet\n• Ordner für Reisen und Projekte, dazu Ansichten nach Steuerjahr mit Summen\n• Schnelle Volltextsuche in Händlern, Notizen und Belegtext\n• Export als CSV oder PDF-Bericht für Spesenabrechnung und Steuererklärung\n• Verschlüsselte Backup-Datei, die Sie aufbewahren, wo Sie möchten, mit Wiederherstellen und Zusammenführen\n• Läuft auf Smartphones, Tablets und Foldables\n\nDas Netzwerk wird nur genutzt, um Wechselkurstabellen zu laden (Währungscodes und ein Datum, nie Ihre Daten), und für das freiwillige Trinkgeldglas über den App Store.",
         "keywords": [
           "Quittung",
@@ -107,6 +112,7 @@
       "fr-FR": {
         "title": "My Expenses Book",
         "subtitle": "Scanner de reçus privé",
+        "promoText": "Scannez un reçu, confirmez, c’est fait. Vos dépenses restent chiffrées sur votre téléphone : pas de compte, pas de publicité, aucun pistage. Gratuit, tout est inclus.",
         "description": "Scannez un reçu et obtenez une dépense structurée, facile à retrouver : commerçant, date, total, TVA, devise et catégorie sont lus pour vous, il ne vous reste qu’à confirmer.\n\nTout reste sur votre téléphone. Pas de compte, pas de publicité, aucun pistage. La base de données et les images sont chiffrées, et vous pouvez verrouiller l’app avec Face ID, votre empreinte digitale ou votre code.\n\n• Scannez des reçus de plusieurs pages ou importez photos et captures d’écran\n• Lecture sur l’appareil des totaux, dates et devises dans de nombreuses langues\n• Multidevise : les reçus en devise étrangère sont convertis au taux du jour de l’achat\n• Dossiers pour vos voyages et projets, et vues par année fiscale avec totaux\n• Recherche rapide en texte intégral parmi les commerçants, les notes et le texte des reçus\n• Export CSV ou rapport PDF pour vos notes de frais et vos impôts\n• Fichier de sauvegarde chiffré, à conserver où vous voulez, avec restauration et fusion\n• Fonctionne sur téléphones, tablettes et appareils pliables\n\nLe réseau ne sert qu’à télécharger les tables de taux de change (codes de devise et une date, jamais vos données) et aux pourboires facultatifs via l’App Store.",
         "keywords": [
           "ticket de caisse",
