@@ -5,7 +5,7 @@ const config: ExpoConfig = {
   name: "My Expenses Book",
   slug: "my-expenses-book",
   owner: "gia-terhubung",
-  version: "1.0.0",
+  version: "1.0.1",
   orientation: "default",
   icon: "./assets/images/icon.png",
   scheme: "myexpensesbook",
