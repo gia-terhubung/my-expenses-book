@@ -2,6 +2,13 @@
   "name": "mobile",
   "version": "1.0.1",
   "main": "expo-router/entry",
+  "expo": {
+    "install": {
+      "exclude": [
+        "expo-router"
+      ]
+    }
+  },
   "dependencies": {
     "@expo-google-fonts/bricolage-grotesque": "^0.4.1",
     "@expo/ui": "~58.1.2",
@@ -24,7 +31,7 @@
     "expo-navigation-bar": "~58.0.4",
     "expo-notifications": "~58.1.11",
     "expo-print": "~58.0.9",
-    "expo-router": "~58.0.33",
+    "expo-router": "58.0.33",
     "expo-screen-capture": "~58.0.6",
     "expo-secure-store": "~58.0.4",
     "expo-sharing": "~58.0.24",
