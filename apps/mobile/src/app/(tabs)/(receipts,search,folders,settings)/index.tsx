@@ -1,5 +1,5 @@
-import { useFocusEffect, useLocalSearchParams } from "expo-router";
-import { setStatusBarStyle } from "expo-status-bar";
+import { useFocusEffect, useIsFocused, useLocalSearchParams } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -16,7 +16,6 @@ import { FeedEmpty } from "@/receipts/FeedEmpty";
 import { ReceiptListDetail } from "@/receipts/ReceiptListDetail";
 import { TotalsHeader } from "@/receipts/TotalsHeader";
 import { CatchUpBanner } from "@/recurring/CatchUpBanner";
-import { themedStatusBarStyle } from "@/theme/ThemedStatusBar";
 import { useTheme } from "@/theme/ThemeProvider";
 
 export default function ReceiptsTab() {
@@ -41,17 +40,14 @@ function ReceiptsScreen() {
   // The strip above the list is slip green (bar, or a single pane beside a rail), so its icons go
   // light while Home is focused. Split layouts keep the themed icons: the rail and the detail pane
   // under the bar are not green. So does a single pane with a receipt open: the detail covers the slip.
+  // Declarative, not setStatusBarStyle(): the root's themed <StatusBar> applies its style a tick
+  // after mounting, which overrode an imperative call on a cold start (dark icons on the green).
   const greenTop = !split && !selected;
-  useFocusEffect(
-    useCallback(() => {
-      if (!greenTop) return;
-      setStatusBarStyle("light");
-      return () => setStatusBarStyle(themedStatusBarStyle(theme.scheme));
-    }, [greenTop, theme.scheme]),
-  );
+  const focused = useIsFocused();
 
   return (
     <>
+      {focused && greenTop ? <StatusBar style="light" /> : null}
       <ReceiptListDetail
         filter={feedFilter}
         topInsetColor={greenTop ? theme.colors.slip : undefined}

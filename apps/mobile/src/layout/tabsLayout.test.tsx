@@ -1,7 +1,6 @@
 import { Platform, StyleSheet } from "react-native";
 import { act, fireEvent, screen, within } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/testing-library";
-import { setStatusBarStyle } from "expo-status-bar";
 import { useSyncExternalStore } from "react";
 
 import { createReceipt } from "@/db/repositories/receipts";
@@ -53,10 +52,18 @@ jest.mock("expo-local-authentication", () => ({
   SecurityLevel: { NONE: 0, SECRET: 1 },
 }));
 
-jest.mock("expo-status-bar", () => ({
-  ...jest.requireActual("expo-status-bar"),
-  setStatusBarStyle: jest.fn(),
-}));
+// A declarative <StatusBar> joins React Native's props stack (the latest mounted wins), so the
+// root's themed bar cannot override it the way it overrode a one-off imperative style call on a
+// cold start. The mock marks each mounted bar so tests can see which styles are asked for.
+jest.mock("expo-status-bar", () => {
+  const { createElement } = jest.requireActual("react");
+  const { View } = jest.requireActual("react-native");
+  return {
+    ...jest.requireActual("expo-status-bar"),
+    StatusBar: ({ style }: { style?: string }) => createElement(View, { testID: `status-bar-${style}` }),
+  };
+});
+const lightBars = () => screen.queryAllByTestId("status-bar-light").length;
 
 // Mutable layout that re-renders subscribers, like a real resize would.
 let current: Layout = LAYOUTS.phone;
@@ -122,7 +129,6 @@ afterAll(() => {
 beforeEach(() => {
   mockDb = testDb();
   mockDrafts = [];
-  (setStatusBarStyle as jest.Mock).mockClear();
 });
 
 describe("tabs layout (Android)", () => {
@@ -237,20 +243,20 @@ describe("tabs layout (Android)", () => {
     setLayout(LAYOUTS.phone);
     await renderApp();
     await screen.findByTestId("tab-bar");
-    expect(setStatusBarStyle).toHaveBeenLastCalledWith("light");
+    expect(lightBars()).toBe(1);
     await act(async () =>
       fireEvent.press(
         within(screen.getByTestId("tab-bar")).getByText("Settings"),
       ),
     );
-    expect(setStatusBarStyle).toHaveBeenLastCalledWith("dark");
+    expect(lightBars()).toBe(0);
   });
 
   it("Receipts on compact with a receipt open keeps the themed icons (the detail pane is not green)", async () => {
     setLayout(LAYOUTS.phone);
     await renderApp(`/?selected=${seedReceipt().id}`);
     await screen.findByRole("button", { name: "Back" });
-    expect(setStatusBarStyle).not.toHaveBeenCalledWith("light");
+    expect(lightBars()).toBe(0);
     expect(screen.queryByTestId("tab-bar")).toBeNull();
   });
 
@@ -269,14 +275,14 @@ describe("tabs layout (Android)", () => {
     setLayout(LAYOUTS.duoLandscape);
     await renderApp();
     await screen.findByTestId("side-rail");
-    expect(setStatusBarStyle).not.toHaveBeenCalledWith("light");
+    expect(lightBars()).toBe(0);
   });
 
   it("open portrait (icon rail, one pane): light status icons over the green band", async () => {
     setLayout(LAYOUTS.duoPortrait);
     await renderApp();
     await screen.findByTestId("side-rail");
-    expect(setStatusBarStyle).toHaveBeenLastCalledWith("light");
+    expect(lightBars()).toBe(1);
     expect(
       StyleSheet.flatten(
         screen.getAllByTestId("status-bar-inset")[0].props.style,
@@ -288,7 +294,7 @@ describe("tabs layout (Android)", () => {
     setLayout(LAYOUTS.duoPortrait);
     await renderApp("/?selected=r1");
     await screen.findByTestId("side-rail");
-    expect(setStatusBarStyle).not.toHaveBeenCalledWith("light");
+    expect(lightBars()).toBe(0);
   });
 
   it("side rail has breathing room: top padding like the status area, 16 dp side margin, no double left inset", async () => {
