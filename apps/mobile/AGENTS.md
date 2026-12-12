@@ -23,6 +23,19 @@ npx expo install --fix      # fix incompatible package versions
 
 Run lint and typecheck before declaring any task done.
 
+## Pinned dependencies
+
+- **`expo-router` is pinned to exactly `58.0.33`** (pinned 2026-12-12). From 58.0.35 (and in 58.1),
+  expo-router sorts the copies of a shared-group route alphabetically (`sortGroupedRouteCopies`).
+  Our tabs are the shared group `(receipts,search,folders,settings)`, so `/` and every shared page
+  (e.g. `/tip-jar`) resolve in `(folders)` instead of `(receipts)`: Android opens on Folders with no
+  tab bar. `src/layout/tabsLayout.test.tsx` fails (5 tests, "tab-bar" missing) when this happens.
+- Expo Doctor reports `expo-router` as out of date until then; that warning is the reminder, not a bug.
+- **Remove the pin only together with the next Expo SDK upgrade**, and in the same change rename the
+  tab groups so their alphabetical order puts Receipts first (or otherwise make `/` resolve in the
+  Receipts tab), then check the tab tests and the app on the Redmi, Duo and iPhone.
+- Never leave this pin in place across an SDK upgrade: an SDK 59 app with expo-router 58 will not build.
+
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
