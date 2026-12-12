@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Switch, Text, View } from "react-native";
+import { Platform, Switch, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { lockCopyContext } from "@/lock/lockCopy";
 import { canEnableLock, type CanEnableLock } from "@/lock/lockPolicy";
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -46,7 +47,7 @@ export function LockToggle({
       </View>
       {avail && !avail.ok && avail.reason ? (
         <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>
-          {t(`settings.lockReason.${avail.reason}`)}
+          {t(`settings.lockReason.${avail.reason}`, { context: lockCopyContext(Platform.OS) })}
         </Text>
       ) : null}
     </View>

@@ -26,6 +26,7 @@
     "currencyTitle": "Escolha sua moeda principal",
     "lockTitle": "Proteja seus recibos",
     "lockHint": "Exija Face ID, impressão digital ou a senha do aparelho para abrir o app.",
+    "lockHint_android": "Exija desbloqueio facial, impressão digital ou o bloqueio de tela para abrir o app.",
     "lockEnable": "Ativar bloqueio do app",
     "lockSkip": "Agora não",
     "getStarted": "Começar"
@@ -55,7 +56,8 @@
     "devTools": "Ferramentas de desenvolvedor",
     "lockReason": {
       "no_hardware": "Este dispositivo não tem biometria nem senha, então o bloqueio do app não está disponível.",
-      "not_enrolled": "Configure uma senha do dispositivo, Face ID ou impressão digital nas configurações do sistema para ativar o bloqueio do app."
+      "not_enrolled": "Configure uma senha do dispositivo, Face ID ou impressão digital nas configurações do sistema para ativar o bloqueio do app.",
+      "not_enrolled_android": "Configure um bloqueio de tela, desbloqueio facial ou impressão digital nas configurações do sistema para ativar o bloqueio do app."
     },
     "categories": "Categorias",
     "export": "Exportar",

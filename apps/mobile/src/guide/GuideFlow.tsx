@@ -1,7 +1,7 @@
 import { getLocales } from "expo-localization";
 import { router } from "expo-router";
 import { useState, type ReactNode } from "react";
-import { Text, View, useWindowDimensions } from "react-native";
+import { Platform, Text, View, useWindowDimensions } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { deviceTimeZone, formatLocal } from "@/capture/localTime";
@@ -13,6 +13,7 @@ import { TaxYearPicker } from "@/components/TaxYearPicker";
 import { now } from "@/dates/clock";
 import { defaultTaxYearStartMonth, resolveHomeCurrency, resolveLanguage } from "@/i18n/resolve";
 import { StatusBarInset } from "@/layout/StatusBarInset";
+import { lockCopyContext } from "@/lock/lockCopy";
 import { useSideInsets } from "@/layout/SideSafeArea";
 import { formatMoney } from "@/money/money";
 import { nextStep, prevStep, SETUP_STEPS } from "@/onboarding/steps";
@@ -186,7 +187,7 @@ export function GuideFlow({ mode, onClose }: Props) {
       break;
     case "lock":
       title = t("onboarding.lockTitle");
-      explain = <Text style={muted}>{t("onboarding.lockHint")}</Text>;
+      explain = <Text style={muted}>{t("onboarding.lockHint", { context: lockCopyContext(Platform.OS) })}</Text>;
       control = <LockToggle label={t("onboarding.lockEnable")} value={lockEnabled} onChange={(v) => prefs.set("lockEnabled", v)} />;
       controlFixed = true;
       foot = footer(() => go(nextStep(step)), lockEnabled ? t("common.next") : t("onboarding.lockSkip"), lockEnabled);

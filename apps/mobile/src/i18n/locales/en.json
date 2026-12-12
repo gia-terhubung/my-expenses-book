@@ -26,6 +26,7 @@
     "currencyTitle": "Choose your home currency",
     "lockTitle": "Protect your receipts",
     "lockHint": "Require Face ID, fingerprint or your device passcode to open the app.",
+    "lockHint_android": "Require face unlock, fingerprint or your screen lock to open the app.",
     "lockEnable": "Turn on app lock",
     "lockSkip": "Not now",
     "getStarted": "Get started"
@@ -55,7 +56,8 @@
     "devTools": "Developer tools",
     "lockReason": {
       "no_hardware": "This device has no biometrics or passcode support, so app lock is unavailable.",
-      "not_enrolled": "Set up a device passcode, Face ID or fingerprint in system settings to turn on app lock."
+      "not_enrolled": "Set up a device passcode, Face ID or fingerprint in system settings to turn on app lock.",
+      "not_enrolled_android": "Set up a screen lock, face unlock or fingerprint in system settings to turn on app lock."
     },
     "categories": "Categories",
     "export": "Export",

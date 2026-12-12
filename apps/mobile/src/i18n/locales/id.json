@@ -26,6 +26,7 @@
     "currencyTitle": "Pilih mata uang utama Anda",
     "lockTitle": "Lindungi struk Anda",
     "lockHint": "Wajibkan Face ID, sidik jari, atau kode sandi perangkat untuk membuka aplikasi.",
+    "lockHint_android": "Wajibkan buka dengan wajah, sidik jari, atau kunci layar untuk membuka aplikasi.",
     "lockEnable": "Aktifkan kunci aplikasi",
     "lockSkip": "Nanti saja",
     "getStarted": "Mulai"
@@ -55,7 +56,8 @@
     "devTools": "Alat pengembang",
     "lockReason": {
       "no_hardware": "Perangkat ini tidak mendukung biometrik atau kode sandi, jadi kunci aplikasi tidak tersedia.",
-      "not_enrolled": "Atur kode sandi perangkat, Face ID, atau sidik jari di pengaturan sistem untuk mengaktifkan kunci aplikasi."
+      "not_enrolled": "Atur kode sandi perangkat, Face ID, atau sidik jari di pengaturan sistem untuk mengaktifkan kunci aplikasi.",
+      "not_enrolled_android": "Atur kunci layar, buka dengan wajah, atau sidik jari di pengaturan sistem untuk mengaktifkan kunci aplikasi."
     },
     "categories": "Kategori",
     "export": "Ekspor",

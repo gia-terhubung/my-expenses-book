@@ -26,6 +26,7 @@
     "currencyTitle": "Choisissez votre devise principale",
     "lockTitle": "Protégez vos reçus",
     "lockHint": "Exigez Face ID, votre empreinte digitale ou le code de l’appareil pour ouvrir l’app.",
+    "lockHint_android": "Exigez le déverrouillage par reconnaissance faciale, votre empreinte digitale ou le verrouillage de l’écran pour ouvrir l’app.",
     "lockEnable": "Activer le verrouillage",
     "lockSkip": "Plus tard",
     "getStarted": "Commencer"
@@ -55,7 +56,8 @@
     "devTools": "Outils de développement",
     "lockReason": {
       "no_hardware": "Cet appareil ne prend en charge ni la biométrie ni le code, le verrouillage de l’app n’est donc pas disponible.",
-      "not_enrolled": "Configurez un code, Face ID ou une empreinte digitale dans les réglages du système pour activer le verrouillage de l’app."
+      "not_enrolled": "Configurez un code, Face ID ou une empreinte digitale dans les réglages du système pour activer le verrouillage de l’app.",
+      "not_enrolled_android": "Configurez un verrouillage de l’écran, le déverrouillage par reconnaissance faciale ou une empreinte digitale dans les réglages du système pour activer le verrouillage de l’app."
     },
     "categories": "Catégories",
     "export": "Exporter",

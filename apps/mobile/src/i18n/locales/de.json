@@ -26,6 +26,7 @@
     "currencyTitle": "Hauptwährung wählen",
     "lockTitle": "Schützen Sie Ihre Belege",
     "lockHint": "Zum Öffnen der App Face ID, Fingerabdruck oder Gerätecode verlangen.",
+    "lockHint_android": "Zum Öffnen der App Entsperrung per Gesichtserkennung, Fingerabdruck oder Displaysperre verlangen.",
     "lockEnable": "App-Sperre einschalten",
     "lockSkip": "Später",
     "getStarted": "Los geht’s"
@@ -55,7 +56,8 @@
     "devTools": "Entwicklertools",
     "lockReason": {
       "no_hardware": "Dieses Gerät unterstützt weder Biometrie noch Gerätecode, daher ist die App-Sperre nicht verfügbar.",
-      "not_enrolled": "Richten Sie in den Systemeinstellungen einen Gerätecode, Face ID oder einen Fingerabdruck ein, um die App-Sperre einzuschalten."
+      "not_enrolled": "Richten Sie in den Systemeinstellungen einen Gerätecode, Face ID oder einen Fingerabdruck ein, um die App-Sperre einzuschalten.",
+      "not_enrolled_android": "Richten Sie in den Systemeinstellungen eine Displaysperre, Entsperrung per Gesichtserkennung oder einen Fingerabdruck ein, um die App-Sperre einzuschalten."
     },
     "categories": "Kategorien",
     "export": "Export",
