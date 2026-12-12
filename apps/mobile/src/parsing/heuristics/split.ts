@@ -1,4 +1,4 @@
-import { extractTotalValue } from "./index";
+import { extractLabelledTotalValue } from "./index";
 
 const HEADER_CANDIDATES = 3;
 
@@ -12,8 +12,9 @@ const isNoise = (line: string) => (line.match(/\p{L}/gu)?.length ?? 0) < 3;
 /**
  * Splits one OCR page holding several receipts (e.g. two shipping labels in one photo).
  * A header line (one of the first 3 non-noise lines) that recurs later starts a new
- * segment, but only when the segments have different totals: an EDC slip photographed
- * with its POS receipt repeats the header with the same total and stays one receipt.
+ * segment, but only when every segment has a keyword-labelled total and the totals differ: an
+ * EDC slip photographed with its POS receipt repeats the header with the same total and stays
+ * one receipt, and a payee name repeated in a payment history has no total of its own.
  */
 export function splitReceipts(
   lines: string[],
@@ -35,7 +36,7 @@ export function splitReceipts(
     if (!starts.length) continue;
     const bounds = [0, ...starts, lines.length];
     const segments = bounds.slice(0, -1).map((b, i) => lines.slice(b, bounds[i + 1]));
-    const totals = segments.map((s) => extractTotalValue(s, hints.today));
+    const totals = segments.map((s) => extractLabelledTotalValue(s, hints.today));
     if (totals.every((t) => t !== null) && new Set(totals).size > 1) {
       return { segments, reason: "repeated-header" };
     }

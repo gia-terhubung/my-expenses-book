@@ -25,6 +25,39 @@ describe("parseHeuristic", () => {
     expect(r.source).toBe("heuristic");
   });
 
+  it("reads the time printed at the start of the line under the date", () => {
+    const r = parseHeuristic(
+      ["NUSANTARA", "2026-11-04  Kasir: Baju Be", "11:59:53  ibu rina", "Total  Rp 1.675.325"],
+      hints,
+    );
+    expect(r.purchasedDate).toBe("2026-11-04");
+    expect(r.purchasedTime).toBe("11:59");
+  });
+
+  it("does not read a decimal amount under the date as a time", () => {
+    const r = parseHeuristic(["CAFE", "2026-11-04  Meja 2", "11.50  Kopi", "Total  Rp 23.000"], hints);
+    expect(r.purchasedTime).toBeNull();
+  });
+
+  it("an itemised sale paid by transfer is not a transfer receipt", () => {
+    const r = parseHeuristic(
+      [
+        "NUSANTARA",
+        "2026-11-04  Kasir: Baju Be",
+        "Pre Order Oblong pendek M",
+        "4x Rp 51.000  Rp 204.000",
+        "DTF (A5)",
+        "24 x Rp 7.500  Rp 180.000",
+        "Total  Rp 384.000",
+        "Transfer  Rp 384.000",
+        "BCA SYARIAH 0123456789",
+      ],
+      hints,
+    );
+    expect(r.categoryId).not.toBe("default:transfer");
+    expect(r.merchant).toBe("NUSANTARA");
+  });
+
   it("skips subtotal and discount", () => {
     const r = parseHeuristic(
       [

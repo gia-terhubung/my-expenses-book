@@ -113,7 +113,8 @@ function skipsTotal(text: string): boolean {
   });
 }
 
-type TotalPick = { value: string; confidence: number };
+/** `labelled`: read next to a total keyword, not guessed from the largest amount. */
+type TotalPick = { value: string; confidence: number; labelled: boolean };
 
 function pickTotal(lines: Line[]): TotalPick | null {
   // rank = 2 * tier, +1 when the amount comes from a following line; lower wins, ties keep the first.
@@ -137,12 +138,12 @@ function pickTotal(lines: Line[]): TotalPick | null {
       best = { value: amount.value, confidence: TOTAL_TIERS[tier]!.confidence, rank };
     }
   }
-  if (best) return { value: best.value, confidence: best.confidence };
+  if (best) return { value: best.value, confidence: best.confidence, labelled: true };
   // Fallback: largest currency-marked (else separator-formatted) amount on a non-skip line.
   const pool = lines.filter((l) => !skipsTotal(l.text)).flatMap((l) => l.amounts.filter(isPositiveMoney));
   const marked = pool.filter((a) => a.currency);
   const candidates = marked.length ? marked : pool.filter((a) => /[.,]/.test(a.raw));
-  if (candidates.length) return { value: largest(candidates).value, confidence: 0.3 };
+  if (candidates.length) return { value: largest(candidates).value, confidence: 0.3, labelled: false };
   return debitOnlyTotal(lines);
 }
 
@@ -160,7 +161,7 @@ function debitOnlyTotal(lines: Line[]): TotalPick | null {
   if (!all.length || all.some(({ a }) => !a.negative)) return null;
   if (lines.some((l) => REFUND_WORDS.test(l.text))) return null;
   const spend = all.filter(({ line }) => !NEGATIVE_NOT_SPEND.test(line)).map(({ a }) => a);
-  return spend.length ? { value: largest(spend).value, confidence: 0.6 } : null;
+  return spend.length ? { value: largest(spend).value, confidence: 0.6, labelled: false } : null;
 }
 
 function pickTax(lines: Line[], currency: string, totalMinor: number | null): number | null {
@@ -207,8 +208,15 @@ function pickDate(lines: Line[], order: DateOrder, today: Date): FoundDate | nul
   return best.d;
 }
 
+/** A time opening the line ("11:59:53  ibu rina"); a colon is required so "11.50" prices never match. */
+const LEADING_TIME_RE = /^(\d{1,2}):(\d{2})(?::\d{2})?(?!\d)/u;
+
 function pickTime(lines: Line[], date: FoundDate | null): string | null {
   if (date?.time) return date.time;
+  // Some printers put the time on its own line under the date.
+  const at = date ? lines.findIndex((l) => l.dates.includes(date)) : -1;
+  const below = at >= 0 ? LEADING_TIME_RE.exec(lines[at + 1]?.text ?? "") : null;
+  if (below && Number(below[1]) < 24 && Number(below[2]) < 60) return `${below[1]!.padStart(2, "0")}:${below[2]}`;
   for (const line of lines) {
     for (const m of line.text.matchAll(LABELED_TIME_RE)) {
       const h = Number(m[1]);
@@ -245,8 +253,13 @@ function pickRef(lines: string[]): string | null {
   return lines.map((l) => l.trim()).find((l) => WAYBILL.test(l)) ?? null;
 }
 
+/** A "qty x price" item line ("4x Rp 51.000", "24 x 7.500"): bank transfer receipts never have one. */
+const ITEM_QTY_LINE = /^\s*\d{1,4}\s*x\s*(?:rp\.?|idr|\$|€|£)?\s*\d/imu;
+
 function pickCategory(text: string): string | null {
-  return CATEGORY_RULES.find((r) => r.re.test(text))?.id ?? null;
+  // Two or more item lines make it a sale; "Transfer" there is only how it was paid.
+  const sale = (text.match(new RegExp(ITEM_QTY_LINE.source, "gimu"))?.length ?? 0) >= 2;
+  return CATEGORY_RULES.find((r) => !(sale && r.id === "default:transfer") && r.re.test(text))?.id ?? null;
 }
 
 function firstBrand(lines: string[], brands: { re: RegExp; name: string }[]): string | null {
@@ -354,11 +367,16 @@ export function parseHeuristic(
   };
 }
 
-/** Total of a block of lines as a major-unit decimal string (currency-agnostic); used by split detection. */
-export function extractTotalValue(rawLines: string[], today: Date): string | null {
+/**
+ * Keyword-labelled total of a block of lines as a major-unit decimal string (currency-agnostic),
+ * or null when the block has no total keyword. Used by split detection: a guessed total (largest
+ * amount) would let any repeated word, such as a payee in a payment history, start a "receipt".
+ */
+export function extractLabelledTotalValue(rawLines: string[], today: Date): string | null {
   const lines = rawLines
     .map((l) => l.trim())
     .filter((l) => l.length > 0)
     .map((t) => analyseLine(t, "DMY", today));
-  return pickTotal(lines)?.value ?? null;
+  const pick = pickTotal(lines);
+  return pick?.labelled ? pick.value : null;
 }

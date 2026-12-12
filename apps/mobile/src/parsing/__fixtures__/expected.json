@@ -54,5 +54,6 @@
   "47-vnd-ride.txt": { "total": "124000", "currency": "VND", "date": "2026-10-26", "time": "17:20", "merchant": "SaigonRide", "refNo": "SR-26A73KQ", "category": "default:transport" },
   "48-usd-hotel-folio.txt": { "total": "547.36", "currency": "USD", "date": "2026-10-30", "merchant": "Harborview Inn & Suites", "tax": "70.36", "category": "default:lodging" },
   "49-eur-nl-museum.txt": { "total": "45.00", "currency": "EUR", "date": "2026-10-28", "time": "11:15", "merchant": "Museum Het Spaarne", "tax": "3.72", "category": "default:entertainment" },
-  "50-non-receipt-notes.txt": { "total": null, "currency": "IDR", "date": null }
+  "50-non-receipt-notes.txt": { "total": null, "currency": "IDR", "date": null },
+  "51-laundry-preorder-payments.txt": { "total": "1675325", "currency": "IDR", "date": "2026-11-04", "time": "11:59" }
 }

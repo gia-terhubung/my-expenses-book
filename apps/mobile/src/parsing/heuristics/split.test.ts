@@ -34,6 +34,24 @@ describe("splitReceipts", () => {
     expect(r.segments).toEqual([lines]);
   });
 
+  it("does not split on a header word repeated in a payment history", () => {
+    const lines = [
+      "NUSANTARA",
+      "(Cucibersih | Bajubersih )",
+      "Total  Rp 1.675.325",
+      "Riwayat Pembayaran:",
+      "2026-11-04 13:06:13  PT. Bina Kilau",
+      "Nusantara",
+      "Transfer  Rp 1.150.000",
+      "2026-11-07 22:39:36  PT. Bina Kilau",
+      "Nusantara",
+      "Transfer  Rp 525.325",
+    ];
+    const r = splitReceipts(lines, { today });
+    expect(r.reason).toBe("single");
+    expect(r.segments).toEqual([lines]);
+  });
+
   it("single when no header recurs", () => {
     expect(splitReceipts(["A SHOP", "TOTAL 5.000"], { today }).reason).toBe("single");
   });

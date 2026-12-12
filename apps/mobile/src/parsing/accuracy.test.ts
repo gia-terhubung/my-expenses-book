@@ -90,7 +90,7 @@ describe("heuristic parser accuracy", () => {
         `  category: ${scored("category")}  currency: ${rows.filter((r) => r.currency).length}/${rows.length}`,
     ].join("\n");
     process.stdout.write(`\n${table}\n`);
-    expect(rows).toHaveLength(50);
+    expect(rows).toHaveLength(51);
     expect(correct / rows.length).toBeGreaterThanOrEqual(0.85);
   });
 });
