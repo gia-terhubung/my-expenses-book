@@ -25,7 +25,7 @@ export const COMPANY_CITY = "Bandung";
  */
 export const STORE_LINKS: { appStore: string | null; googlePlay: string | null } = {
   appStore: null,
-  googlePlay: null,
+  googlePlay: "https://play.google.com/store/apps/details?id=com.terhubung.myexpensesbook",
 };
 
 /** Official badge artwork, supplied by the owner. Required once the matching STORE_LINKS entry is set. */
