@@ -415,4 +415,25 @@ describe("capture pipeline", () => {
     expect(img.discarded).not.toContain("file:///doc/pages/x.enc");
     expect(getReceipt(db, out.ids[0])?.currency).toBe("USD");
   });
+
+  it("reports why each failed capture failed (for the local error log), without file paths", async () => {
+    const { deps, img } = setup({ pages: { "file:///cache/ImagePicker/a.jpg": USD_RECEIPT } });
+    deps.images = {
+      ...img.images,
+      async savePage() {
+        throw new Error("Could not load the image");
+      },
+    };
+    const onFailure = jest.fn();
+    const out = await runCaptures([["content://com.other.app/doc/1"], ["file:///cache/ImagePicker/a.jpg"]], deps, {
+      chooseSplit: async () => "split",
+      onFailure,
+    });
+    expect(out.failed).toBe(2);
+    expect(onFailure).toHaveBeenCalledTimes(2);
+    expect(onFailure.mock.calls[0][0]).toBe("capture.source");
+    expect(String(onFailure.mock.calls[0][1])).not.toContain("com.other.app");
+    expect(onFailure.mock.calls[1][0]).toBe("capture.analyze");
+    expect(String(onFailure.mock.calls[1][1])).toContain("Could not load the image");
+  });
 });

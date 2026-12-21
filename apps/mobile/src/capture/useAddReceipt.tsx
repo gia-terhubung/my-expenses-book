@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { now } from "@/dates/clock";
 import { useDb } from "@/db/DatabaseProvider";
+import { logError } from "@/errorLog/instance";
 import { useWhenUnobscured } from "@/lock/useWhenUnobscured";
 import { usePref } from "@/prefs/PrefsProvider";
 import { createManualDraft } from "@/review/manualDraft";
@@ -39,7 +40,8 @@ export function useAddReceipt(): { open(): void; start(mode: CaptureChoice): Pro
     let uris: string[];
     try {
       uris = mode === "scan" ? await scanPages() : await pickPhotos();
-    } catch {
+    } catch (e) {
+      logError(mode === "scan" ? "capture.scan" : "capture.import", e);
       Alert.alert(t(mode === "scan" ? "capture.scanUnavailable" : "capture.importUnavailable"));
       return;
     }

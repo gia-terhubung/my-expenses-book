@@ -152,6 +152,7 @@ describe("image store", () => {
       "file:///var/mobile/App/Library/Caches/work/w.jpg",
       "file:///var/mobile/App/Library/Caches/mlkit_docscan_ui_client/p.jpg",
       "file:///private/var/mobile/App/Documents/DOCUMENT_SCAN_0_20261105_101010.jpg",
+      "file:///var/mobile/App/Library/Caches/scan/s1.jpg",
     ];
     const bad = [
       "file:///var/mobile/App/Library/Caches/ImagePicker/../view/v.jpg",
@@ -178,6 +179,22 @@ describe("image store", () => {
     expect(files.has(CACHE + "ImagePicker/a.jpg")).toBe(false);
     expect(files.has(DOC + "DOCUMENT_SCAN_2_20261105_101010.jpg")).toBe(false);
     expect(files.has(DOC + "pages/x.enc")).toBe(true);
+  });
+
+  it("purgeCaptureSources clears the iOS scan dir and any leftover DOCUMENT_SCAN_*.jpg, whatever its time stamp", async () => {
+    const { store, files } = setup();
+    files.set(CACHE + "scan/s1.jpg", PLAIN_PAGE);
+    // Plugin file names come from a locale-dependent DateFormatter: never trust their shape.
+    files.set(DOC + "DOCUMENT_SCAN_0_20261221_64530 AM.jpg", PLAIN_PAGE);
+    files.set(DOC + "DOCUMENT_SCAN_1_١٤٤٨٠٧١٢_٠٦١٩١٨.jpg", PLAIN_PAGE);
+    files.set(DOC + "DOCUMENT_SCAN_notes.txt", PLAIN_PAGE);
+    files.set(DOC + "my-DOCUMENT_SCAN_0.jpg", PLAIN_PAGE);
+    await store.purgeCaptureSources();
+    expect(files.has(CACHE + "scan/s1.jpg")).toBe(false);
+    expect(files.has(DOC + "DOCUMENT_SCAN_0_20261221_64530 AM.jpg")).toBe(false);
+    expect(files.has(DOC + "DOCUMENT_SCAN_1_١٤٤٨٠٧١٢_٠٦١٩١٨.jpg")).toBe(false);
+    expect(files.has(DOC + "DOCUMENT_SCAN_notes.txt")).toBe(true);
+    expect(files.has(DOC + "my-DOCUMENT_SCAN_0.jpg")).toBe(true);
   });
 
   it("purgeCaptureSources also clears the Android ML Kit scanner cache dir", async () => {

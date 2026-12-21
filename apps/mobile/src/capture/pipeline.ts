@@ -295,6 +295,11 @@ export type CaptureRunHooks = {
   chooseSplit(count: number): Promise<"split" | "single" | null>;
   onProgress?(index: number, total: number): void;
   isCancelled?(): boolean;
+  /**
+   * Called once per failed capture with the step that failed and the error (for the local error
+   * log). A rejected source is reported without its URI.
+   */
+  onFailure?(scope: "capture.source" | "capture.analyze" | "capture.drafts", e: unknown): void;
 };
 
 /**
@@ -323,13 +328,15 @@ export async function runCaptures(
     }
     hooks.onProgress?.(i, groups.length);
     if (group.length === 0 || !group.every((uri) => deps.images.isCaptureSource(uri))) {
+      hooks.onFailure?.("capture.source", new Error(`Not a capture source (${group.length} page(s))`));
       failed++;
       continue;
     }
     let analysis: Analysis;
     try {
       analysis = await analyzeCapture(group, deps);
-    } catch {
+    } catch (e) {
+      hooks.onFailure?.("capture.analyze", e);
       failed++;
       continue;
     }
@@ -341,7 +348,8 @@ export async function runCaptures(
     }
     try {
       ids.push(...(await createDrafts(analysis, choice, deps)));
-    } catch {
+    } catch (e) {
+      hooks.onFailure?.("capture.drafts", e);
       await discardAnalysis(analysis, deps).catch(() => undefined);
       failed++;
     }

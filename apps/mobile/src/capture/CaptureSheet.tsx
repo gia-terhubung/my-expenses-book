@@ -16,17 +16,7 @@ export type CaptureChoice = CaptureMode | "manual";
 /** Max photos per import: processed one at a time (low-RAM devices). */
 export const IMPORT_LIMIT = 10;
 
-/**
- * Opens the document scanner (multi-page -> one receipt). Returns page file URIs, [] when
- * cancelled. Throws when the scanner is unavailable (e.g. iOS simulator, web).
- */
-export async function scanPages(): Promise<string[]> {
-  // Lazy: the TurboModule lookup throws at import time where the native module is absent.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const scanner = require("react-native-document-scanner-plugin").default as typeof import("react-native-document-scanner-plugin").default;
-  const res = await scanner.scanDocument({ croppedImageQuality: 90 });
-  return res.status === "cancel" ? [] : (res.scannedImages ?? []);
-}
+export { scanPages } from "./scanPages";
 
 /** Opens the photo library (multi-select -> one receipt per photo). Returns [] when cancelled. */
 export async function pickPhotos(): Promise<string[]> {

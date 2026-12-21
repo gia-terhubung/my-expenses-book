@@ -67,12 +67,18 @@ const WORK = "work/";
 const MANIPULATOR_DIR = "ImageManipulator/";
 // expo-image-picker copies picked assets here.
 const PICKER_DIR = "ImagePicker/";
-// react-native-document-scanner-plugin (iOS) writes plaintext scans straight into the document dir.
+// react-native-document-scanner-plugin (iOS) writes plaintext scans straight into the document dir
+// in its file-path mode. The app now asks it for base64 on iOS (see SCAN_DIR); kept for older builds.
 const SCANNER_FILE = /^DOCUMENT_SCAN_[0-9]+_[0-9_]+\.jpg$/;
+// Any scanner output an older build left in the document dir. The plugin names files with a
+// locale-dependent DateFormatter, so the sweep matches only the prefix and the extension.
+const SCANNER_LEFTOVER = /^DOCUMENT_SCAN_.*\.jpg$/;
 // Android ML Kit document scanner output dir under the app cache (unverified on device: Task 12).
 const MLKIT_SCANNER_DIR = "mlkit_docscan_ui_client/";
+/** iOS scanner pages, written here by `scanPages` from the scanner's base64 output. */
+export const SCAN_DIR = "scan/";
 // Cache subdirs whose files capture may read and delete.
-const CAPTURE_CACHE_DIRS = [PICKER_DIR, WORK, MLKIT_SCANNER_DIR];
+const CAPTURE_CACHE_DIRS = [PICKER_DIR, WORK, MLKIT_SCANNER_DIR, SCAN_DIR];
 
 /** `file://` form with iOS `/private/var` folded to `/var` (both name the same container). */
 function normalizeFileUri(uri: string): string {
@@ -82,7 +88,7 @@ function normalizeFileUri(uri: string): string {
 
 /**
  * True only for a capture source the app itself produced: a file directly or deeper inside
- * cache/ImagePicker/, cache/work/ or the Android scanner cache dir, or an iOS scanner output
+ * cache/ImagePicker/, cache/work/, cache/scan/ or the Android scanner cache dir, or an iOS scanner output
  * (`Documents/DOCUMENT_SCAN_*.jpg`). Anything with `%` (encoded tricks) or `.`/`..` segments is
  * rejected, as are other schemes (content://, https://) and every other path.
  */
@@ -212,8 +218,9 @@ export function createImageStore(deps: {
       await fs.removeDir(fs.cacheDir + PICKER_DIR);
       // Android scanner output left by a kill mid-capture or a scan whose /capture never mounted.
       await fs.removeDir(fs.cacheDir + MLKIT_SCANNER_DIR);
+      await fs.removeDir(fs.cacheDir + SCAN_DIR);
       for (const name of await fs.list(fs.documentDir)) {
-        if (SCANNER_FILE.test(name)) await fs.remove(fs.documentDir + name);
+        if (SCANNER_LEFTOVER.test(name)) await fs.remove(fs.documentDir + name);
       }
     },
 

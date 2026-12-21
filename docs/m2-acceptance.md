@@ -71,7 +71,7 @@ One-time setup (interactive, needs owner Apple account):
 | I1 | Onboarding then Receipts tab | opens, no crash | OWNER-PENDING |
 | I2 | Settings, Developer tools, OCR check: "Pick photos (up to 30)", select all 24 photos, compare each row's total and date with the receipt, tick which are correct | correct totals >= 23/24, correct dates >= 21/24. Record counts only and the median and max ms from the summary line. Never open or paste the raw OCR text | OWNER-PENDING |
 | I3 | Import from Photos (use a screenshot), review, Save | review opens with parsed fields within 10 s and the receipt is saved. FAIL if it stays on "Reading receipt..." longer than 10 s (note device and photo #). A rejected source shows as a failed count: note it | OWNER-PENDING |
-| I4 | Scan with the document camera, 2 pages | one draft containing both pages | OWNER-PENDING |
+| I4 | Scan with the document camera, 2 pages | one draft containing both pages | FAIL 2026-12-21 (iPhone 12 Pro, iOS 27.3, TestFlight 1.0.0 (1)): every scan, real receipt included, ends in "Couldn't save these photos"; Import from Photos works. Fix: iOS scanner returns base64, pages written to `cache/scan/` (`src/capture/scanPages.ts`); capture failures now go to the Error log. Re-test on a device with the next build |
 | I5a | Rotated photo (#21) | its OCR check row shows a plausible total and date and `rot` 90/270 | OWNER-PENDING |
 | I5b | Two-label photo imported, then "Split into 2" | 2 drafts; "Keep as one" gives 1 | OWNER-PENDING |
 | I5c | Import the same photo a second time | duplicate banner on the review screen | OWNER-PENDING |

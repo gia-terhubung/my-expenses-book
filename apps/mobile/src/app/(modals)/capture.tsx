@@ -9,6 +9,7 @@ import { pendingCaptures, resolveCaptureRequest } from "@/capture/pendingCapture
 import { runCaptures, type CaptureDeps } from "@/capture/pipeline";
 import { Button } from "@/components/Button";
 import { useDb } from "@/db/DatabaseProvider";
+import { logError } from "@/errorLog/instance";
 import { mergeFxCache } from "@/fx/mergeCache";
 import { captureLease } from "@/images/captureLease";
 import { useImageStore } from "@/images/ImageStoreProvider";
@@ -126,6 +127,7 @@ export default function CaptureScreen() {
         }),
       onProgress: (index) => setPhase({ kind: "working", index, total }),
       isCancelled: () => cancelled.current,
+      onFailure: (scope, e) => logError(scope, e),
     }).then(
       ({ ids, failed, cancelled: wasCancelled }) => {
         // Screen already gone: drafts made so far stay as drafts (listed by the drafts UI).
