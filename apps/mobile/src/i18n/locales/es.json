@@ -166,6 +166,8 @@
     "duplicatePossible": "Posible duplicado",
     "duplicateExactHint": "Ya hay un recibo guardado con el mismo número de referencia.",
     "duplicatePossibleHint": "Se parece a un recibo que ya guardaste.",
+    "longTitle": "¿Recibo largo?",
+    "longHint": "Si faltan importes o son incorrectos, descarta este. Luego escanea el recibo por partes, de arriba abajo, en un mismo escaneo.",
     "view": "Ver",
     "hide": "Ocultar",
     "saveAnyway": "Guardar igualmente",

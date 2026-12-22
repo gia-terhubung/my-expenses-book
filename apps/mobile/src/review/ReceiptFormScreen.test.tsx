@@ -83,7 +83,7 @@ function memoryPrefs(): PrefsStore {
   return createPrefs({ getString: (k) => m.get(k), set: (k, v) => void m.set(k, v), delete: (k) => void m.delete(k) });
 }
 
-function seed(status: "draft" | "confirmed") {
+function seed(status: "draft" | "confirmed", size: { width: number; height: number } = { width: 30, height: 40 }) {
   const r = createReceipt(mockDb, {
     status,
     merchant: "Toko Maju",
@@ -99,7 +99,7 @@ function seed(status: "draft" | "confirmed") {
     amountHomeMinor: 2500000,
     parseSource: "manual",
   });
-  createPage(mockDb, { receiptId: r.id, pageIndex: 0, imagePath: "pages/a.enc", thumbPath: null, width: 30, height: 40, dhash: null });
+  createPage(mockDb, { receiptId: r.id, pageIndex: 0, imagePath: "pages/a.enc", thumbPath: null, ...size, dhash: null });
   return r;
 }
 
@@ -231,6 +231,23 @@ describe("ReceiptFormScreen", () => {
     } finally {
       jest.restoreAllMocks();
     }
+  });
+
+  it.each([
+    ["very tall photo (80 mm slip, 45 cm)", { width: 284, height: 1600 }, true],
+    ["the same photo lying on its side", { width: 1600, height: 284 }, true],
+    ["ordinary long slip (35 cm), still readable", { width: 366, height: 1600 }, false],
+    ["plain photo", { width: 1200, height: 1600 }, false],
+  ])("review: long-receipt hint, %s", async (_name, size, shown) => {
+    mockParams = { id: seed("draft", size).id };
+    await render(<ReceiptFormScreen mode="review" />);
+    expect(screen.queryAllByText("Long receipt?")).toHaveLength(shown ? 1 : 0);
+  });
+
+  it("edit: no long-receipt hint on a saved receipt", async () => {
+    mockParams = { id: seed("confirmed", { width: 284, height: 1600 }).id };
+    await render(<ReceiptFormScreen mode="edit" />);
+    expect(screen.queryByText("Long receipt?")).toBeNull();
   });
 
   it("a draft created by a recurring rule is labelled Recurring in the header", async () => {

@@ -166,6 +166,8 @@
     "duplicatePossible": "Possível duplicata",
     "duplicateExactHint": "Já existe um recibo salvo com o mesmo número de referência.",
     "duplicatePossibleHint": "Parece um recibo que você já salvou.",
+    "longTitle": "Recibo longo?",
+    "longHint": "Se houver valores faltando ou errados, descarte este. Depois escaneie o recibo em partes, de cima para baixo, na mesma digitalização.",
     "view": "Ver",
     "hide": "Ocultar",
     "saveAnyway": "Salvar mesmo assim",

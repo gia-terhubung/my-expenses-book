@@ -166,6 +166,8 @@
     "duplicatePossible": "Mungkin duplikat",
     "duplicateExactHint": "Struk dengan nomor referensi yang sama sudah tersimpan.",
     "duplicatePossibleHint": "Struk ini mirip dengan yang sudah kamu simpan.",
+    "longTitle": "Struk panjang?",
+    "longHint": "Jika ada jumlah yang hilang atau salah, buang yang ini. Lalu pindai struk per bagian, dari atas ke bawah, dalam satu kali pemindaian.",
     "view": "Lihat",
     "hide": "Sembunyikan",
     "saveAnyway": "Tetap simpan",

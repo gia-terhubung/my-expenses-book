@@ -27,6 +27,7 @@ import { useSheetTopInset } from "@/layout/useSheetTopInset";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { DuplicateBanner } from "./DuplicateBanner";
+import { LongReceiptHint } from "./LongReceiptHint";
 import { PageViewer } from "./PageViewer";
 import { ReviewFields } from "./ReviewFields";
 import {
@@ -315,6 +316,7 @@ export function ReceiptFormScreen({ mode }: { mode: ReviewFormMode }) {
             />
           </View>
         ) : null}
+        {editing ? null : <LongReceiptHint pages={form.pages} />}
         <ReviewFields form={form} categories={categories} />
         {errorCount > 0 ? (
           <Text

@@ -166,6 +166,8 @@
     "duplicatePossible": "Possible duplicate",
     "duplicateExactHint": "A receipt with the same reference number is already saved.",
     "duplicatePossibleHint": "This looks like a receipt you've already saved.",
+    "longTitle": "Long receipt?",
+    "longHint": "If amounts are missing or wrong, discard this one. Then scan the receipt in parts, top to bottom, all in one scan.",
     "view": "View",
     "hide": "Hide",
     "saveAnyway": "Save anyway",

@@ -166,6 +166,8 @@
     "duplicatePossible": "Mögliches Duplikat",
     "duplicateExactHint": "Ein Beleg mit derselben Belegnummer ist bereits gespeichert.",
     "duplicatePossibleHint": "Dieser Beleg scheint bereits gespeichert zu sein.",
+    "longTitle": "Langer Beleg?",
+    "longHint": "Wenn Beträge fehlen oder falsch sind, verwerfen Sie diesen Beleg. Scannen Sie ihn dann in Abschnitten von oben nach unten, alles in einem Scan.",
     "view": "Ansehen",
     "hide": "Ausblenden",
     "saveAnyway": "Trotzdem speichern",

@@ -166,6 +166,8 @@
     "duplicatePossible": "Doublon possible",
     "duplicateExactHint": "Un reçu avec le même numéro de référence est déjà enregistré.",
     "duplicatePossibleHint": "Ce reçu semble déjà enregistré.",
+    "longTitle": "Long reçu ?",
+    "longHint": "Si des montants manquent ou sont faux, abandonnez ce reçu. Scannez-le ensuite en plusieurs parties, de haut en bas, dans un même scan.",
     "view": "Voir",
     "hide": "Masquer",
     "saveAnyway": "Enregistrer quand même",
