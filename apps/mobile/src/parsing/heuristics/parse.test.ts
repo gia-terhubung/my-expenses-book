@@ -205,3 +205,37 @@ describe("parseHeuristic", () => {
     expect(r.totalMinor).toBeNull();
   });
 });
+
+describe("parseHeuristic currency without a printed symbol", () => {
+  const sg = { homeCurrency: "SGD", today: new Date(2026, 11, 22) };
+  // Wingz O Wingz, Bandung (2026-12-22 device run): no "Rp" anywhere on the slip.
+  const wingz = [
+    "Wingz O Wingz Antapani",
+    "Jln Purwakarta No 29, Antapani Tengah, Bandung,",
+    "Jawa Barat, 40291",
+    "+62227208232",
+    "Settle Time:",
+    "20 Dec 2026 23:04",
+    "Subtotal",
+    "121.570",
+    "Total",
+    "121.570",
+  ];
+
+  it("reads an Indonesian slip as IDR, still flagged for checking, when home is SGD", () => {
+    const r = parseHeuristic(wingz, sg);
+    expect(r.currency).toBe("IDR");
+    expect(r.totalMinor).toBe(toMinor("121570", "IDR"));
+    expect(r.confidence.currency).toBe(0.3);
+  });
+
+  it("takes a +62 phone number alone as an Indonesian hint", () => {
+    expect(parseHeuristic(["KOPI KITA", "Telp +62 21 555 0101", "Total 45.000"], sg).currency).toBe("IDR");
+  });
+
+  it("does not take a Malaysian Jln address as Indonesian", () => {
+    const r = parseHeuristic(["KEDAI MAMAK", "Jln Ampang, 50450 Kuala Lumpur", "Terima kasih", "Total 12.50"], sg);
+    expect(r.currency).toBe("SGD");
+    expect(r.confidence.currency).toBe(0);
+  });
+});

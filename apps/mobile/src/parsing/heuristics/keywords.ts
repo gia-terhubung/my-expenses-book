@@ -221,4 +221,9 @@ export const LANGUAGE_CURRENCY: { re: RegExp; code: string }[] = [
   { re: /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|\d\s?đ(?![\p{L}])/iu, code: "VND" },
   { re: /[฀-๿]/u, code: "THB" },
   { re: /[぀-ヿ]/u, code: "JPY" },
+  // Indonesian-only clues. "Jalan/Jln" and "Terima kasih" are Malay too, so they are not used.
+  {
+    re: /\+62[\s-]?\d|(?<![\p{L}])(?:Jawa|Sumatera|Kalimantan|Sulawesi|NPWP|Kembalian)(?![\p{L}])|(?<![\p{L}])(?:Kec|Kel|Kab)\.\s/iu,
+    code: "IDR",
+  },
 ];
