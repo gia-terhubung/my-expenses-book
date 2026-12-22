@@ -16,33 +16,45 @@ only iOS needed.
 ```
 <en-US>
 • Indonesian receipts without “Rp” are now recognized as rupiah.
+• Pertamina fuel receipts now use the amount you paid as the total.
 • If a scan cuts off the side of a receipt, the total is marked “Check this”.
 • A purchase time that couldn't be read stays empty instead of showing 00:00.
+• Very long receipt? The app suggests scanning it in parts.
 </en-US>
 <id>
 • Struk Indonesia tanpa “Rp” kini dikenali sebagai rupiah.
+• Struk BBM Pertamina kini memakai jumlah yang Anda bayar sebagai total.
 • Jika sisi struk terpotong saat dipindai, totalnya ditandai “Periksa ini”.
 • Jam pembelian yang tidak terbaca kini dibiarkan kosong, bukan 00:00.
+• Struk sangat panjang? Aplikasi menyarankan memindainya per bagian.
 </id>
 <es-ES>
 • Los tickets de Indonesia sin «Rp» ahora se reconocen como rupias.
+• En los tickets de combustible de Pertamina, el total es ahora lo que pagaste.
 • Si el escaneo corta un lado del ticket, el total se marca con «Revisa esto».
 • Si no se puede leer la hora de compra, queda vacía en lugar de mostrar 00:00.
+• ¿Ticket muy largo? La app sugiere escanearlo por partes.
 </es-ES>
 <pt-BR>
 • Cupons da Indonésia sem “Rp” agora são reconhecidos como rupias.
+• Nos cupons de combustível da Pertamina, o total agora é o valor que você pagou.
 • Se o escaneamento cortar a lateral do cupom, o total é marcado com “Confira”.
 • Se a hora da compra não puder ser lida, ela fica vazia em vez de mostrar 00:00.
+• Cupom muito longo? O app sugere escanear em partes.
 </pt-BR>
 <de-DE>
 • Indonesische Belege ohne „Rp“ werden jetzt als Rupiah erkannt.
+• Bei Pertamina-Tankbelegen gilt jetzt der bezahlte Betrag als Summe.
 • Schneidet der Scan den Rand eines Belegs ab, wird die Summe mit „Bitte prüfen“ markiert.
 • Eine nicht lesbare Uhrzeit bleibt jetzt leer, statt 00:00 anzuzeigen.
+• Sehr langer Beleg? Die App schlägt vor, ihn in Abschnitten zu scannen.
 </de-DE>
 <fr-FR>
 • Les reçus indonésiens sans « Rp » sont désormais reconnus en roupies.
+• Pour les reçus de carburant Pertamina, le total est désormais le montant payé.
 • Si le scan coupe le côté d’un reçu, le total est marqué « À vérifier ».
 • Une heure d’achat illisible reste vide au lieu d’afficher 00:00.
+• Reçu très long ? L’app propose de le scanner en plusieurs parties.
 </fr-FR>
 ```
 
