@@ -233,9 +233,68 @@ describe("parseHeuristic currency without a printed symbol", () => {
     expect(parseHeuristic(["KOPI KITA", "Telp +62 21 555 0101", "Total 45.000"], sg).currency).toBe("IDR");
   });
 
+  // Kopi Kita, Jakarta (2026-12-22 Redmi run, 1.0.2 (5)): no "Rp", "+62" or island name.
+  it("reads a small-shop Indonesian slip as IDR from its everyday words", () => {
+    const r = parseHeuristic(
+      [
+        "KOPI KITA",
+        "Nama Toko 7 DB7",
+        "Jl. Melati No. 12, Jakarta",
+        "WA 0857-0177-9828",
+        "Pembeli  Budi",
+        "Pembayaran  Cash",
+        "Tanggal  11/10/2026 11:31",
+        "No Struk  SR10",
+        "Kasir  Ahmad",
+        "Kopi Susu Gula Aren (Cup)",
+        "15,000 x 2  30,000",
+        "Roti",
+        "3,000 x 1  3,000",
+        "TOTAL 3 QTY  33,000",
+        "Bayar  50,000",
+        "Kembali  17,000",
+      ],
+      sg,
+    );
+    expect(r).toMatchObject({ currency: "IDR", totalMinor: toMinor("33000", "IDR"), purchasedDate: "2026-10-11", purchasedTime: "11:31" });
+    expect(r.confidence.currency).toBe(0.3);
+  });
+
+  it.each(["Tanggal 11/10/2026", "No Struk SR10", "Kasir Ahmad", "Jl. Melati 12, Jakarta", "Jl. Braga 5, Bandung"])(
+    "takes %s alone as an Indonesian hint",
+    (line) => {
+      expect(parseHeuristic(["KOPI KITA", line, "Total 33,000"], sg).currency).toBe("IDR");
+    },
+  );
+
+  it("does not take Malay receipt words as Indonesian", () => {
+    const r = parseHeuristic(
+      ["KEDAI KOPI MEDAN TUANKU", "Tarikh 11/10/2026", "No Resit 10", "Juruwang Aminah", "Jumlah 12.50", "Tunai 20.00", "Baki 7.50", "Sila datang kembali"],
+      sg,
+    );
+    expect(r.currency).toBe("SGD");
+  });
+
   it("does not take a Malaysian Jln address as Indonesian", () => {
     const r = parseHeuristic(["KEDAI MAMAK", "Jln Ampang, 50450 Kuala Lumpur", "Terima kasih", "Total 12.50"], sg);
     expect(r.currency).toBe("SGD");
     expect(r.confidence.currency).toBe(0);
+  });
+});
+
+// Pertamina subsidised-fuel slip (2026-12-22 Redmi run, 1.0.2 (5)): 159,645 was read as the total.
+describe("parseHeuristic subsidised-fuel slip", () => {
+  const top = ["SPBU CISEUREUH", "Waktu  15/09/2025 08:57:01", "Nama Produk  PERTALITE", "Volume  (L) 15.00 liter", "Informasi Harga BBM (Rp/liter)", "Harga Non Subsidi  10,643", "Subsidi Pemerintah  643", "Harga Jual  10,000", "Total Penjual (Rp)"];
+  const bottom = ["CASH", "150,000", "No Plat  D1822AJW", "Odometer  110,549"];
+
+  it("takes what the customer paid, not the price without the subsidy", () => {
+    const r = parseHeuristic([...top, "Tanpa Subsidi  159,645", "Subsidi Pemerintah  9,645", "Dibayar Konsumen  150,000", ...bottom], hints);
+    expect(r.totalMinor).toBe(idr("150000"));
+    expect(r.confidence.total).toBe(0.9);
+  });
+
+  it("asks to check the total when a tilted scan puts the amounts on their own lines", () => {
+    const r = parseHeuristic([...top, "159,645", "Tanpa Subsidi", "9,645", "Subsidi Pemerintah", "150,000", "Dibayar Konsumen", ...bottom], hints);
+    expect(r.confidence.total).toBeLessThan(0.6);
   });
 });

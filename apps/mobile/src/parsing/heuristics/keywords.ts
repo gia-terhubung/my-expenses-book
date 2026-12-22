@@ -25,6 +25,7 @@ export const TOTAL_TIERS: TotalTier[] = [
         "t[ổo]ng\\s+c[ộo]ng",
         "t[ổo]ng\\s+ti[ềe]n",
         "amount\\s+due",
+        "dibayar\\s+konsumen", // Pertamina subsidised fuel: what the customer paid
       ].join("|"),
     ),
     confidence: 0.9,
@@ -53,6 +54,10 @@ export const TOTAL_SKIP = word(
     "cambio",
     "rendu",
     "hemat",
+    // Pertamina subsidised fuel: a heading, then the price without the subsidy and the subsidy itself.
+    "total\\s+penjual",
+    "(?:tanpa|non)\\s+subsidi",
+    "subsidi\\s+pemerintah",
     "dpp",
     "ppn",
     "tax",
@@ -221,9 +226,10 @@ export const LANGUAGE_CURRENCY: { re: RegExp; code: string }[] = [
   { re: /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|\d\s?đ(?![\p{L}])/iu, code: "VND" },
   { re: /[฀-๿]/u, code: "THB" },
   { re: /[぀-ヿ]/u, code: "JPY" },
-  // Indonesian-only clues. "Jalan/Jln" and "Terima kasih" are Malay too, so they are not used.
+  // Indonesian-only clues. "Jalan/Jln", "Terima kasih", "Tunai", "Kembali" and "Medan" are Malay too, and
+  // "Toko" is Dutch, so they are not used (Malay slips say Tarikh, Resit and Juruwang).
   {
-    re: /\+62[\s-]?\d|(?<![\p{L}])(?:Jawa|Sumatera|Kalimantan|Sulawesi|NPWP|Kembalian)(?![\p{L}])|(?<![\p{L}])(?:Kec|Kel|Kab)\.\s/iu,
+    re: /\+62[\s-]?\d|(?<![\p{L}])(?:Jawa|Sumatera|Kalimantan|Sulawesi|NPWP|Kembalian|Tanggal|Struk|Kasir|Jakarta|Bandung|Surabaya|Semarang|Yogyakarta|Denpasar|Makassar|Tangerang|Bekasi|Bogor|Depok)(?![\p{L}])|(?<![\p{L}])(?:Kec|Kel|Kab)\.\s/iu,
     code: "IDR",
   },
 ];
