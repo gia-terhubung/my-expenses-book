@@ -128,6 +128,33 @@ describe("valuesFromReceipt in the app language", () => {
   });
 });
 
+describe("purchase time that was not read", () => {
+  const stored = (time: string) =>
+    createReceipt(testDb(), {
+      status: "draft",
+      merchant: "Wingz O Wingz",
+      purchasedAtLocal: `2026-12-20T${time}:00`,
+      purchasedTz: "Asia/Jakarta",
+      purchasedAtUtc: 0,
+      scannedAtUtc: 0,
+      currency: "IDR",
+      totalMinor: 12157000,
+      parseSource: "heuristic",
+    });
+
+  it("shows as empty, not as midnight, and saves back unchanged", () => {
+    const r = stored("00:00");
+    const v = valuesFromReceipt(r);
+    expect(v.time).toBe("");
+    const cache = { base: "idr", latestDate: null, fetchedAt: null, byDate: {} };
+    expect(draftPatch(r, v, "IDR", cache).purchasedAtLocal).toBe("2026-12-20T00:00:00");
+  });
+
+  it("keeps a time that was read", () => {
+    expect(valuesFromReceipt(stored("23:04")).time).toBe("23:04");
+  });
+});
+
 describe("createManualDraft", () => {
   it("creates an empty manual draft with no pages and an unknown total", () => {
     const db = testDb();

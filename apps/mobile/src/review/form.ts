@@ -112,12 +112,15 @@ export function isValidTime(s: string): boolean {
   return s === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 }
 
-/** Form values for a stored receipt. Ruling X: a 0 total (unknown) shows as empty. */
+/**
+ * Form values for a stored receipt. Ruling X: a 0 total (unknown) shows as empty. So does a 00:00
+ * time: it is what a receipt without a readable time is stored as, and empty saves back as 00:00.
+ */
 export function valuesFromReceipt(r: Receipt, locale?: string): ReviewValues {
   return {
     merchant: r.merchant ?? "",
     date: r.purchasedAtLocal.slice(0, 10),
-    time: r.purchasedAtLocal.slice(11, 16),
+    time: r.purchasedAtLocal.slice(11, 16).replace("00:00", ""),
     total: r.totalMinor === 0 ? "" : amountText(r.totalMinor, r.currency, locale),
     currency: r.currency,
     tax: r.taxMinor === null ? "" : amountText(r.taxMinor, r.currency, locale),

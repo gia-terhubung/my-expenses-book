@@ -35,14 +35,17 @@ type Props = {
   nativeHeader?: boolean;
 };
 
-/** Wall-clock purchase time as recorded ("2026-11-03T10:15:00"), locale-formatted, no zone shift. */
+/**
+ * Wall-clock purchase time as recorded ("2026-11-03T10:15:00"), locale-formatted, no zone shift.
+ * 00:00 means the time was not read (see valuesFromReceipt): the date alone.
+ */
 function localDateTime(local: string, locale: string): string {
   const [d, time = "00:00"] = local.split("T");
   const [y, mo, day] = d.split("-").map(Number);
   const [h, mi] = time.split(":").map(Number);
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
-    timeStyle: "short",
+    timeStyle: h === 0 && mi === 0 ? undefined : "short",
     timeZone: "UTC",
   }).format(Date.UTC(y, mo - 1, day, h, mi));
 }

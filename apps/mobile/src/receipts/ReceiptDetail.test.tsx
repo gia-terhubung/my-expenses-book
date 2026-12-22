@@ -107,6 +107,12 @@ describe("ReceiptDetail", () => {
     expect(screen.getByText("Team coffee")).toBeTruthy();
   });
 
+  it("shows the date alone when the time was not read (stored as 00:00)", async () => {
+    const r = seed({ purchasedAtLocal: "2026-12-20T00:00:00" });
+    await render(<ReceiptDetail id={r.id} onEdit={noop} onDeleted={noop} />);
+    expect(screen.getByText("Dec 20, 2026")).toBeTruthy();
+  });
+
   it("FX line: small rates read the other way round, no approximate marker when exact", async () => {
     // IDR receipt, USD home: stored rate 0.0000615 USD per 1 IDR reads as 1 USD = 16,260.2 IDR.
     const r = seed({
