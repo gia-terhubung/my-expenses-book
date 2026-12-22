@@ -8,6 +8,7 @@ import { convertToHome } from "@/fx/convert";
 import { toMinor } from "@/money/money";
 import { parseReceipt } from "@/parsing";
 import type { FxCache } from "@/prefs/prefs";
+import { LOW_CONFIDENCE } from "@/review/form";
 
 import { analyzeCapture, createDrafts, runCaptures, type CaptureDeps } from "./pipeline";
 
@@ -29,8 +30,12 @@ const EUR_RECEIPT = ["CAFE DE LA GARE", "Paris", "03/11/2026", "Cafe 4,20", "TOT
 const NOT_A_RECEIPT = ["shopping list", "remember the milk", "call mom"];
 
 /** One observation per line, stacked top to bottom. */
-function obs(lines: string[]): OcrObservation[] {
-  return lines.map((text, i) => ({ text, confidence: 1, box: { x: 0.1, y: i * 0.04, w: 0.8, h: 0.03 } }));
+function obs(lines: string[], clipRight = false): OcrObservation[] {
+  // clipRight: lines with digits run into the right edge, as when the scanner crop cuts the slip.
+  return lines.map((text, i) => {
+    const w = clipRight && /\d/.test(text) ? 0.9 : 0.8;
+    return { text, confidence: 1, box: { x: 0.1, y: i * 0.04, w, h: 0.03 } };
+  });
 }
 
 const NOW = new Date(Date.UTC(2026, 10, 5, 5, 0, 0)); // 2026-11-05 12:00 in Jakarta
@@ -101,6 +106,7 @@ function setup(
     home?: string;
     fx?: FxCache;
     fetchFn?: typeof fetch;
+    clipRight?: boolean;
   } = {},
 ) {
   const db: AppDb = testDb();
@@ -118,7 +124,7 @@ function setup(
         if (opts.ocrThrows) throw Object.assign(new Error("model init failed"), { code: "ERR_OCR" });
         const i = Number(/(\d+)\.jpg$/.exec(uri)![1]);
         const lines = Object.values(opts.pages ?? {})[i] ?? [];
-        return { observations: obs(lines), width: 1200, height: 1600, rotation: 0, ms: 1 };
+        return { observations: obs(lines, opts.clipRight), width: 1200, height: 1600, rotation: 0, ms: 1 };
       },
       async imageHash() {
         if (opts.hang?.hash) return new Promise<string>(() => undefined);
@@ -147,6 +153,18 @@ function setup(
 }
 
 describe("capture pipeline", () => {
+  it("flags the total for checking when digits run into the side of the image", async () => {
+    const page = { "file:///cache/ImagePicker/a.jpg": USD_RECEIPT };
+    const clipped = setup({ pages: page, home: "USD", clipRight: true });
+    const [id] = await createDrafts(await analyzeCapture(clipped.sources, clipped.deps), "single", clipped.deps);
+    const conf = JSON.parse(getReceipt(clipped.db, id!)!.parseConfidence!);
+    expect(conf.total).toBeLessThan(LOW_CONFIDENCE);
+
+    const whole = setup({ pages: page, home: "USD" });
+    const [id2] = await createDrafts(await analyzeCapture(whole.sources, whole.deps), "single", whole.deps);
+    expect(JSON.parse(getReceipt(whole.db, id2!)!.parseConfidence!).total).toBeGreaterThanOrEqual(LOW_CONFIDENCE);
+  });
+
   it("creates one draft per segment when split", async () => {
     const { db, deps, sources } = setup({ pages: { "file:///cache/ImagePicker/a.jpg": TWO_RECEIPTS } });
     const a = await analyzeCapture(sources, deps);

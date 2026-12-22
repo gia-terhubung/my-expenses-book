@@ -6,6 +6,7 @@ import { convertToHome, type Conversion } from "@/fx/convert";
 import { ensureRates, type FxPass } from "@/fx/rates";
 import type { ImageStore, SavedPage } from "@/images/store";
 import { OCR_LANGUAGES } from "@/ocr/languages";
+import { digitsAtSideEdge } from "@/ocr/edges";
 import { toLines } from "@/ocr/readingOrder";
 import type { parseReceipt } from "@/parsing";
 import { splitReceipts } from "@/parsing/heuristics/split";
@@ -50,6 +51,8 @@ export type Analysis = {
   segments: string[][];
   splitReason: "single" | "repeated-header";
   ocrFailed: boolean;
+  /** Text with digits touched a side of a page: the crop may have cut amounts (see digitsAtSideEdge). */
+  clipped: boolean;
 };
 
 /**
@@ -70,6 +73,7 @@ export async function analyzeCapture(uris: string[], deps: CaptureDeps): Promise
   const lines: string[] = [];
   let dhash: string | null = null;
   let ocrFailed = false;
+  let clipped = false;
   const ms = deps.stepTimeoutMs ?? CAPTURE_STEP_TIMEOUT_MS;
   const bound = <T>(task: Promise<T>, onLate?: (v: T) => void) =>
     withTimeout(task, ms, { signal: deps.signal, onLate });
@@ -86,7 +90,9 @@ export async function analyzeCapture(uris: string[], deps: CaptureDeps): Promise
       try {
         if (!ocrFailed) {
           try {
-            lines.push(...toLines((await bound(deps.ocr.recognizeText(saved.normalizedUri, languages))).observations));
+            const { observations } = await bound(deps.ocr.recognizeText(saved.normalizedUri, languages));
+            lines.push(...toLines(observations));
+            clipped ||= digitsAtSideEdge(observations);
           } catch {
             ocrFailed = true;
           }
@@ -111,10 +117,10 @@ export async function analyzeCapture(uris: string[], deps: CaptureDeps): Promise
   }
 
   if (ocrFailed) {
-    return { pages, dhash, lines: [], segments: [[]], splitReason: "single", ocrFailed: true };
+    return { pages, dhash, lines: [], segments: [[]], splitReason: "single", ocrFailed: true, clipped: false };
   }
   const split = splitReceipts(lines, { today: deps.clock() });
-  return { pages, dhash, lines, segments: split.segments, splitReason: split.reason, ocrFailed: false };
+  return { pages, dhash, lines, segments: split.segments, splitReason: split.reason, ocrFailed: false, clipped };
 }
 
 /** Deletes the encrypted files of an analysis that never became drafts (user cancelled). */
@@ -165,6 +171,18 @@ function combine(parts: ParsedReceipt[]): ParsedReceipt {
   };
 }
 
+/** Below the review's "Check this" threshold (LOW_CONFIDENCE 0.6). */
+const CLIPPED_CONFIDENCE = 0.5;
+
+/** A cut slip may have lost digits of right-aligned amounts: ask the user to check them. */
+function capClipped(p: ParsedReceipt): ParsedReceipt {
+  const c = p.confidence;
+  return {
+    ...p,
+    confidence: { ...c, total: Math.min(c.total, CLIPPED_CONFIDENCE), tax: Math.min(c.tax, CLIPPED_CONFIDENCE) },
+  };
+}
+
 /** Parse result with nothing usable (no total, no date) becomes a manual draft. */
 function orManual(p: ParsedReceipt, home: string): ParsedReceipt {
   return p.totalMinor === null && p.purchasedDate === null ? manualParsed(p.currency || home) : p;
@@ -211,6 +229,8 @@ export async function createDrafts(
   } else {
     drafts = [{ parsed: await parseSegment(analysis.lines, deps, scanned), rawOcrText: analysis.lines.join("\n") }];
   }
+
+  if (analysis.clipped) drafts = drafts.map((d) => ({ ...d, parsed: capClipped(d.parsed) }));
 
   const rows = drafts.map(({ parsed, rawOcrText }) => {
     const purchasedAtLocal = parsed.purchasedDate
