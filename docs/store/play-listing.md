@@ -7,6 +7,45 @@ Copy this into Play Console → Grow → Store presence → Main store listing. 
 - **Contact email:** halo@terhubung.app
 - **Privacy policy URL:** https://meb.terhubung.app/privacy (same value as `PRIVACY_POLICY_URL` in `apps/mobile/src/about/links.ts`)
 
+## What's new, version 1.0.2
+
+Paste the whole block into Play Console → the release → Release notes (max 500 characters per language). The
+App Store text is `releaseNotes` in `apps/mobile/store.config.json`; it has one more line, for a fix that
+only iOS needed.
+
+```
+<en-US>
+• Indonesian receipts without “Rp” are now recognized as rupiah.
+• If a scan cuts off the side of a receipt, the total is marked “Check this”.
+• A purchase time that couldn't be read stays empty instead of showing 00:00.
+</en-US>
+<id>
+• Struk Indonesia tanpa “Rp” kini dikenali sebagai rupiah.
+• Jika sisi struk terpotong saat dipindai, totalnya ditandai “Periksa ini”.
+• Jam pembelian yang tidak terbaca kini dibiarkan kosong, bukan 00:00.
+</id>
+<es-ES>
+• Los tickets de Indonesia sin «Rp» ahora se reconocen como rupias.
+• Si el escaneo corta un lado del ticket, el total se marca con «Revisa esto».
+• Si no se puede leer la hora de compra, queda vacía en lugar de mostrar 00:00.
+</es-ES>
+<pt-BR>
+• Cupons da Indonésia sem “Rp” agora são reconhecidos como rupias.
+• Se o escaneamento cortar a lateral do cupom, o total é marcado com “Confira”.
+• Se a hora da compra não puder ser lida, ela fica vazia em vez de mostrar 00:00.
+</pt-BR>
+<de-DE>
+• Indonesische Belege ohne „Rp“ werden jetzt als Rupiah erkannt.
+• Schneidet der Scan den Rand eines Belegs ab, wird die Summe mit „Bitte prüfen“ markiert.
+• Eine nicht lesbare Uhrzeit bleibt jetzt leer, statt 00:00 anzuzeigen.
+</de-DE>
+<fr-FR>
+• Les reçus indonésiens sans « Rp » sont désormais reconnus en roupies.
+• Si le scan coupe le côté d’un reçu, le total est marqué « À vérifier ».
+• Une heure d’achat illisible reste vide au lieu d’afficher 00:00.
+</fr-FR>
+```
+
 ## English (en-US)
 
 **App name (≤30):** My Expenses Book
