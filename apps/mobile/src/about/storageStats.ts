@@ -25,5 +25,7 @@ export async function storageStats(db: AppDb, sizeOf: (path: string) => Promise<
 
 export function formatBytes(n: number, locale: string): string {
   const [unit, div] = n >= 1e9 ? (["gigabyte", 1e9] as const) : n >= 1e6 ? (["megabyte", 1e6] as const) : (["kilobyte", 1e3] as const);
-  return new Intl.NumberFormat(locale, { style: "unit", unit, maximumFractionDigits: 1 }).format(n / div);
+  // Rounded here too: for style "unit", Hermes on iOS ignores maximumFractionDigits ("174.195kB").
+  const value = Math.round((n / div) * 10) / 10;
+  return new Intl.NumberFormat(locale, { style: "unit", unit, maximumFractionDigits: 1 }).format(value);
 }

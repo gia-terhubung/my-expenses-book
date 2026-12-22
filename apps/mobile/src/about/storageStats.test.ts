@@ -57,4 +57,21 @@ describe("formatBytes", () => {
     expect(formatBytes(0, "en")).toBe("0 kB");
     expect(formatBytes(2_300_000_000, "en")).toBe("2.3 GB");
   });
+
+  it("writes the unit and the decimal mark of the language", () => {
+    expect(formatBytes(174_195, "id")).toBe("174,2 kB");
+    expect(formatBytes(174_195, "fr")).toBe("174,2\u202fko");
+    expect(formatBytes(1_500_000, "fr")).toBe("1,5\u202fMo");
+  });
+
+  it("keeps one decimal on iOS, where Hermes drops maximumFractionDigits for style unit", () => {
+    const Real = Intl.NumberFormat;
+    const spy = jest.spyOn(Intl, "NumberFormat").mockImplementation(((locale: string, opts: Intl.NumberFormatOptions = {}) =>
+      new Real(locale, opts.style === "unit" ? { ...opts, maximumFractionDigits: 3 } : opts)) as typeof Intl.NumberFormat);
+    try {
+      expect(formatBytes(174_195, "en")).toBe("174.2 kB");
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });
