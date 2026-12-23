@@ -1,4 +1,4 @@
-// Turns the English store captures (store/screenshots/raw/<device>/en/<scene>.png) into
+// Turns the store captures (store/screenshots/raw/<device>/<lang>/<scene>.png, English unless noted) into
 // public/screenshots/<id>.webp, quality 82, at the web size of each device.
 // A missing source or a source of the wrong size fails the run.
 import { existsSync } from "node:fs";
@@ -13,6 +13,7 @@ const DEVICES = {
   "duo-outer": { src: [1398, 2034], out: [560, 815] },
   // Held sideways (landscape), at the same scale as the outer screen so the pair keeps true relative size.
   "duo-inner": { src: [2853, 2007], out: [1144, 805] },
+  redmi: { src: [720, 1640], out: [720, 1640] },
 };
 
 const SHOTS = [
@@ -24,13 +25,15 @@ const SHOTS = [
   ["search", "iphone", "06-search"],
   ["duo-outer-home", "duo-outer", "02-home"],
   ["duo-inner-home", "duo-inner", "02-home"],
+  ["id-review", "redmi", "01-review", "id"],
+  ["id-trip", "redmi", "05-trip", "id"],
 ];
 
 await mkdir("public/screenshots", { recursive: true });
 
 let failed = false;
-for (const [id, device, scene] of SHOTS) {
-  const src = `${RAW}/${device}/en/${scene}.png`;
+for (const [id, device, scene, lang = "en"] of SHOTS) {
+  const src = `${RAW}/${device}/${lang}/${scene}.png`;
   if (!existsSync(src)) {
     console.error(`${id}: missing ${src}`);
     failed = true;

@@ -54,6 +54,15 @@
   border-radius: 6.7% / 9.6%;
 }
 
+/* Android phone: tighter corners than the iPhone. */
+.frame[data-device="android"] {
+  border-radius: 32px;
+}
+
+.frame[data-device="android"] .screen {
+  border-radius: 24px;
+}
+
 /* Fluid frames fill their parent. Kept last so it wins over the device maximums at equal specificity. */
 .frame[data-fluid] {
   max-width: none;

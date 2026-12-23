@@ -28,7 +28,7 @@ const read = (f) => readFileSync(f, "utf8");
 const htmlFiles = walk(OUT, (f) => f.endsWith(".html"));
 
 // 3. Required pages.
-for (const f of ["index.html", "privacy.html", "terms.html", "404.html", "robots.txt", "sitemap.xml"]) {
+for (const f of ["index.html", "id.html", "privacy.html", "terms.html", "404.html", "robots.txt", "sitemap.xml"]) {
   if (!existsSync(join(OUT, f))) fail(OUT, `required file ${f} is missing`);
 }
 
@@ -66,6 +66,9 @@ for (const file of htmlFiles) {
       fail(file, `${href}: no element with id="${id}" in ${relative(".", target)}`);
     }
   }
+
+  // Every page keeps its share image.
+  if (!file.includes("_not-found") && !html.includes('property="og:image"')) fail(file, "no og:image");
 
   // 2. No third-party resource.
   for (const m of html.matchAll(/\s(?:src|srcset)="([^"]*)"/g)) {
@@ -116,8 +119,10 @@ if (launch) {
   for (const file of htmlFiles) {
     for (const m of read(file).matchAll(/data-placeholder="([^"]*)"/g)) fail(file, `screenshot placeholder ${m[1]} still present`);
   }
-  const index = join(OUT, "index.html");
-  if (existsSync(index) && /Coming soon/.test(read(index))) fail(index, '"Coming soon" text still present');
+  for (const [name, soon] of [["index.html", "Coming soon"], ["id.html", "Segera hadir"]]) {
+    const page = join(OUT, name);
+    if (existsSync(page) && read(page).includes(soon)) fail(page, `"${soon}" text still present`);
+  }
   const site = read(join("src", "config", "site.ts"));
   for (const key of ["appStore", "googlePlay"]) {
     if (new RegExp(`${key}:\\s*null`).test(site.split("STORE_LINKS")[1] ?? "")) {

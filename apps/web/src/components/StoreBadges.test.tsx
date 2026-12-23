@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { badges } from "@/content/landing-id";
 import { StoreBadges } from "./StoreBadges";
 
 describe("StoreBadges", () => {
@@ -29,5 +30,14 @@ describe("StoreBadges", () => {
       "https://play.google.com/store/apps/details?id=x",
     );
     expect(screen.queryByText(/Coming soon/)).toBeNull();
+  });
+
+  it("speaks Indonesian and drops the coming-soon line once both stores are live", () => {
+    const googlePlay = "https://play.google.com/store/apps/details?id=x";
+    const { rerender } = render(<StoreBadges text={badges} links={{ appStore: null, googlePlay }} />);
+    expect(screen.getByText("Segera hadir di App Store.")).toBeInTheDocument();
+    rerender(<StoreBadges text={badges} links={{ appStore: "https://apps.apple.com/app/id1", googlePlay }} />);
+    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.queryByText(/Segera hadir/)).toBeNull();
   });
 });

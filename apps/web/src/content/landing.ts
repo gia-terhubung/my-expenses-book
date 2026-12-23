@@ -10,6 +10,8 @@ export const hero = {
 };
 
 export const storeBadges = {
+  /** Accessible name of the badge list. */
+  list: "Get the app",
   /** Shown instead of badges while a store has no listing. Official badges are never greyed out. */
   comingSoonBoth: "Coming soon to the App Store and Google Play.",
   comingSoonAppStore: "Coming soon to the App Store.",

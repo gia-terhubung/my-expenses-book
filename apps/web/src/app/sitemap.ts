@@ -4,5 +4,5 @@ import { SITE } from "@/config/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/privacy", "/terms"].map((path) => ({ url: `${SITE.url}${path}` }));
+  return ["", "/id", "/privacy", "/terms"].map((path) => ({ url: `${SITE.url}${path}` }));
 }

@@ -3,7 +3,7 @@ import { SHOTS, shotSrc, type ShotId } from "@/content/screenshots";
 import styles from "./PhoneShot.module.css";
 
 /**
- * A screenshot in a device-shaped frame. The frame follows the shot's device (iPhone, Duo outer, Duo inner).
+ * A screenshot in a device-shaped frame. The frame follows the shot's device (iPhone, Duo outer, Duo inner, Android).
  *
  * - `fluid`: drop the per-device maximum width and fill the parent (the Duo pair sizes its own columns).
  */

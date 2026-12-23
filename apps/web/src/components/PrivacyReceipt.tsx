@@ -4,23 +4,23 @@ import { Section } from "./Section";
 import styles from "./PrivacyReceipt.module.css";
 
 /** The privacy promise, with the zero-total till receipt. */
-export function PrivacyReceipt() {
-  const { receipt } = privacyPromise;
+export function PrivacyReceipt({ content = privacyPromise }: { content?: typeof privacyPromise }) {
+  const { receipt } = content;
   return (
-    <Section id={privacyPromise.id} title={privacyPromise.title}>
+    <Section id={content.id} title={content.title}>
       <div className={styles.split}>
         <div className={styles.text}>
-          <p className="lead">{privacyPromise.body}</p>
-          <h3>{privacyPromise.networkTitle}</h3>
+          <p className="lead">{content.body}</p>
+          <h3>{content.networkTitle}</h3>
           <ol>
-            {privacyPromise.network.map((item) => (
+            {content.network.map((item) => (
               <li key={item.name}>
                 <strong>{item.name}</strong> {item.body}
               </li>
             ))}
           </ol>
           <p>
-            <Link href={privacyPromise.linkHref}>{privacyPromise.linkLabel}</Link>
+            <Link href={content.linkHref}>{content.linkLabel}</Link>
           </p>
         </div>
         <aside className={styles.paper} aria-label={receipt.heading}>

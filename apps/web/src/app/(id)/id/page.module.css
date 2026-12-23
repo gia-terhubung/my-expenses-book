@@ -1,0 +1,25 @@
+.note {
+  margin-top: var(--space-4);
+  max-width: 34rem;
+}
+
+.text {
+  max-width: 36rem;
+}
+
+.split {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.shot {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--space-8);
+  }
+}

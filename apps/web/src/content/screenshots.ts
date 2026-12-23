@@ -1,11 +1,11 @@
 /**
  * App screenshots shown on the landing page.
  *
- * Source: the store screenshot run (`store/screenshots/raw/<device>/en/`), English, light mode, synthetic
- * seed data only. `npm run screenshots` resizes them to `public/screenshots/<id>.webp`; the sizes below
+ * Source: the store screenshot run (`store/screenshots/raw/<device>/<lang>/`), light mode, synthetic
+ * seed data only. English, except the `id-` shots of the Indonesian page. `npm run screenshots` resizes them to `public/screenshots/<id>.webp`; the sizes below
  * must match what the script writes (a test checks the table against the files).
  */
-export type Device = "iphone" | "duo-outer" | "duo-inner";
+export type Device = "iphone" | "duo-outer" | "duo-inner" | "android";
 
 export type ShotId =
   | "review"
@@ -15,7 +15,9 @@ export type ShotId =
   | "trip"
   | "search"
   | "duo-outer-home"
-  | "duo-inner-home";
+  | "duo-inner-home"
+  | "id-review"
+  | "id-trip";
 
 export type Shot = {
   id: ShotId;
@@ -31,6 +33,7 @@ export const DEVICE_SIZE: Record<Device, { width: number; height: number }> = {
   iphone: { width: 780, height: 1695 },
   "duo-outer": { width: 560, height: 815 },
   "duo-inner": { width: 1144, height: 805 },
+  android: { width: 720, height: 1640 },
 };
 
 function shot(id: ShotId, device: Device, alt: string): Shot {
@@ -69,6 +72,17 @@ export const SHOTS: Record<ShotId, Shot> = {
     "duo-inner-home",
     "duo-inner",
     "The unfolded iPhone Duo held sideways: the month's receipts listed on the left, the open Blue Door Coffee receipt on the right, and a side rail.",
+  ),
+  // Indonesian page: Android captures, alt text in Indonesian.
+  "id-review": shot(
+    "id-review",
+    "android",
+    "Layar Periksa struk: foto struk Toko Sumber Rejeki di atas, dengan toko, tanggal, jam, total 187500, dan mata uang IDR terisi di bawahnya.",
+  ),
+  "id-trip": shot(
+    "id-trip",
+    "android",
+    "Folder perjalanan ke Singapura: struk dalam dolar Singapura, masing-masing dikonversi ke rupiah, dengan total folder dan tombol Ekspor.",
   ),
 };
 

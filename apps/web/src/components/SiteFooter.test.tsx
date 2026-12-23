@@ -10,6 +10,16 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "halo@terhubung.app" })).toHaveAttribute("href", "mailto:halo@terhubung.app");
   });
 
+  it("links the two languages, each in its own words", () => {
+    const { rerender } = render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "Bahasa Indonesia" })).toHaveAttribute("href", "/id");
+    rerender(<SiteFooter lang="id" />);
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Kebijakan privasi (bahasa Inggris)" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByText("Dibuat oleh PT Terhubung Lebih Lagi, Indonesia.")).toBeInTheDocument();
+    expect(screen.queryByText(/This website|Made by/)).toBeNull();
+  });
+
   it("names the publisher and says the site has no cookies or analytics", () => {
     render(<SiteFooter />);
     expect(screen.getByText("Made by PT Terhubung Lebih Lagi, Indonesia.")).toBeInTheDocument();

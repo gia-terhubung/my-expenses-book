@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { SITE } from "@/config/site";
+import { chrome, type Lang } from "@/content/chrome";
 import { LogoMark } from "./LogoMark";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter() {
+export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
+  const text = chrome[lang];
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
@@ -12,24 +14,27 @@ export function SiteFooter() {
             <LogoMark size={28} />
             <span>{SITE.name}</span>
           </p>
-          <p className="small muted">
-            Made by {SITE.legalEntity}, {SITE.country}.
-          </p>
+          <p className="small muted">{text.madeBy(SITE.legalEntity, SITE.country)}</p>
         </div>
-        <nav aria-label="Footer">
+        <nav aria-label={text.footerNav}>
           <ul className={styles.links}>
             <li>
-              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/privacy">{text.privacy}</Link>
             </li>
             <li>
-              <Link href="/terms">Terms of use</Link>
+              <Link href="/terms">{text.terms}</Link>
             </li>
             <li>
               <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
             </li>
+            <li>
+              <Link href={text.other.href} hrefLang={text.other.lang} lang={text.other.lang}>
+                {text.other.label}
+              </Link>
+            </li>
           </ul>
         </nav>
-        <p className={`small muted ${styles.note}`}>This website uses no cookies and no analytics.</p>
+        <p className={`small muted ${styles.note}`}>{text.noCookies}</p>
       </div>
     </footer>
   );

@@ -10,6 +10,12 @@ export const SITE = {
 } as const;
 
 /**
+ * Share image (`src/app/opengraph-image.png`). Every layout or page that sets `openGraph` must list it: its own
+ * `openGraph` replaces the image that Next.js adds from the file.
+ */
+export const SHARE_IMAGE = { url: "/opengraph-image.png", width: 1200, height: 630, type: "image/png" } as const;
+
+/**
  * Registered office of PT Terhubung Lebih Lagi (from its NIB); the Terms append ", Indonesia".
  * COMPANY_CITY names the District Court for disputes.
  */
@@ -33,3 +39,9 @@ export const STORE_BADGE_FILES = {
   appStore: "/badges/app-store.svg",
   googlePlay: "/badges/google-play.png",
 } as const;
+
+/** Google Play URL with a campaign name. Play Console then counts installs per page; it identifies no visitor. */
+export function playLink(url: string | null, campaign: string): string | null {
+  if (!url) return null;
+  return `${url}&referrer=${encodeURIComponent(`utm_source=website&utm_campaign=${campaign}`)}`;
+}
